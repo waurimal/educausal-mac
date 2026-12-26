@@ -1,0 +1,73 @@
+---
+name: didstag
+title: "시차 도입 이중차분"
+menuGroup: EduCausal
+version: '0.4.4'
+jas: '1.2'
+description:
+    main: "학교마다 정책을 도입한 시점이 다를 때 쓴다. 양방향 고정효과 회귀의 추정값과 음의 가중치를 보여 주고, 시작 시점이 같은 집단마다 시점별 효과(ATT(g,t))를 구해 평균한다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: id
+      title: "개체 (학교 등)"
+      type: Variable
+      suggested: [id, nominal, ordinal]
+      permitted: [factor, numeric, id]
+      default: null
+    - name: time
+      title: "시점"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: first
+      title: "처음 처치받은 시점 (0 = 받지 않음)"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: control
+      title: "비교 집단"
+      type: List
+      options:
+        - name: never
+          title: "끝까지 받지 않은 개체"
+        - name: notyet
+          title: "아직 받지 않은 개체"
+      default: never
+    - name: reps
+      title: "붓스트랩 횟수"
+      type: Integer
+      default: 1000
+      min: 100
+      max: 10000
+    - name: seed
+      title: "난수 시드"
+      type: Integer
+      default: 1234
+      min: 1
+      max: 999999
+    - name: gtab
+      title: "집단-시점 효과 표"
+      type: Bool
+      default: false
+    - name: plot
+      title: "집단별 추이 그림"
+      type: Bool
+      default: true
+    - name: evp
+      title: "경과 시점별 효과 그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

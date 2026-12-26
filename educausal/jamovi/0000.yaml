@@ -1,0 +1,259 @@
+---
+title: 교육연구를 위한 인과추론 (EduCausal)
+name: educausal
+version: 0.4.4
+jms: '1.0'
+authors:
+  - 곽현석
+maintainer: 곽현석
+date: '2026-12-26'
+type: R
+minApp: 2.7.0
+description: "「교육연구를 위한 인과추론 with jamovi」의 실습용 모듈. 잠재적 결과, 인과 그래프(DAG), DAG와 자료의 대조, 통제변수 비교, 무작위·집락 실험, 검정력, 회귀 조정, 성향점수 매칭·가중, 민감도 분석, 이중차분, 합성통제, 도구변수, 회귀단절, 인과 매개분석, 이질적 효과."
+analyses:
+  - title: "잠재적 결과"
+    name: potential
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 개념
+    menuTitle: "잠재적 결과"
+    description: "두 잠재적 결과를 모두 아는 가상 자료에서 평균 처치효과(ATE·ATT·ATU)를 구하고, 단순 평균 차이를 효과와 편향으로 나눈다. 무작위 배정을 되풀이하면 평균 차이가 어떻게 달라지는지도 보여 준다."
+  - title: "통제변수 비교"
+    name: adjcomp
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 개념
+    menuTitle: "통제변수 비교"
+    description: "통제하는 변수를 바꾸어 가며 회귀분석을 되풀이하여 처치의 계수가 어떻게 달라지는지 한 표와 그림으로 비교한다. 층을 나눈 비교도 할 수 있다."
+  - title: "인과 그래프 (DAG)"
+    name: dag
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 인과 그래프
+    menuTitle: "인과 그래프 (DAG)"
+    description: "화살표를 글로 적으면 인과 그래프를 그리고, 처치와 결과 사이의 경로, 최소 조정 집합, 도구변수, 자료로 검증할 수 있는 독립성, 방향을 바꿔도 구별되지 않는 화살표를 알려 준다. 자료가 없어도 쓸 수 있다."
+  - title: "DAG와 자료"
+    name: dagdata
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 인과 그래프
+    menuTitle: "DAG와 자료"
+    description: "인과 그래프가 자료와 맞는지 조건부 독립성으로 점검하고, 조정 집합마다 처치효과를 추정한다. 같은 그래프를 경로모형으로 추정하거나, PC 알고리즘으로 자료에서 그래프를 찾아 비교할 수 있다."
+  - title: "무작위 실험"
+    name: rct
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 실험
+    menuTitle: "무작위 실험"
+    description: "개인을 무작위로 배정한 실험을 분석한다. 사전 특성의 균형과 탈락을 점검하고, 평균 차이와 공변량을 조정한 효과를 강건 표준오차로 추정한다. 실제로 처치를 받았는지를 넣으면 배정의 효과(ITT)와 배정에 따른 사람의 효과(CACE)를 구한다."
+  - title: "집락 실험"
+    name: crt
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 실험
+    menuTitle: "집락 실험"
+    description: "학급이나 학교를 통째로 배정한 실험을 분석한다. 급내상관과 설계 효과를 구하고, 집락을 무시한 분석, 집락 평균 분석, 집락 강건 표준오차(CR2), 다층모형의 결과를 견준다."
+  - title: "검정력과 표본 크기"
+    name: samplesize
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 실험
+    menuTitle: "검정력과 표본 크기"
+    description: "개인이나 집락을 무작위로 배정하는 실험에 필요한 표본 크기, 검정력, 검출할 수 있는 가장 작은 효과크기를 구한다. 자료가 필요 없다."
+  - title: "회귀 조정·g-계산"
+    name: gcomp
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 조정
+    menuTitle: "회귀 조정·g-계산"
+    description: "회귀식으로 모든 사람의 두 잠재적 결과를 예측하고 그 차이를 평균하여 ATE·ATT·ATU를 구한다(g-계산, 표준화). 회귀계수와 견주고, 두 집단이 겹치지 않아 외삽에 기대는 정도를 보여 준다."
+  - title: "성향점수 매칭"
+    name: psmatch
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 조정
+    menuTitle: "성향점수 매칭"
+    description: "성향점수나 마할라노비스 거리로 비슷한 사람끼리 짝지어 비교한다. 매칭 전후의 균형과 분포를 보여 주고, 짝을 고려한 강건 표준오차로 효과를 추정한다. MatchIt 패키지를 쓴다."
+  - title: "가중·층화·이중강건"
+    name: psweight
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 조정
+    menuTitle: "가중·층화·이중강건"
+    description: "성향점수로 가중치를 만들어 두 집단을 맞춘다. 가중치와 균형을 점검하고 층화, 역확률 가중, 회귀 조정, 이중강건 추정의 결과를 한 표에서 견준다."
+  - title: "민감도 분석"
+    name: sens
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 조정
+    menuTitle: "민감도 분석"
+    description: "재지 못한 혼입변수가 얼마나 강해야 결론이 뒤집히는지 구한다. 부분 R²와 강건성 값, 관찰한 변수를 기준으로 한 가늠, 등고선 그림, E-값을 보여 준다."
+  - title: "이중차분"
+    name: did
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 준실험
+    menuTitle: "이중차분"
+    description: "정책을 받은 집단과 받지 않은 집단의 변화를 견준다. 2×2 이중차분, 시점·개체 고정효과, 집락 강건 표준오차, 사전 추세 점검과 위약 검정을 보여 준다. 자료는 한 행이 한 사람(또는 학교)·한 시점인 긴 형식이다."
+  - title: "시차 도입 이중차분"
+    name: didstag
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 준실험
+    menuTitle: "시차 도입 이중차분"
+    description: "학교마다 정책을 도입한 시점이 다를 때 쓴다. 양방향 고정효과 회귀의 추정값과 음의 가중치를 보여 주고, 시작 시점이 같은 집단마다 시점별 효과(ATT(g,t))를 구해 평균한다."
+  - title: "합성통제"
+    name: synth
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 준실험
+    menuTitle: "합성통제"
+    description: "정책을 받은 곳이 하나뿐일 때, 받지 않은 여러 곳을 가중 평균해 비교 대상을 만든다. 정책 전의 모든 시점과 공변량의 평균을 맞추며, 위약 검정과 한 곳씩 빼 보기를 함께 보여 준다."
+  - title: "도구변수"
+    name: iv
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 준실험
+    menuTitle: "도구변수"
+    description: "도구변수로 처치의 효과를 추정한다. 1단계와 F값, 축약형, 2단계 최소제곱, 약한 도구에 강건한 신뢰구간, 순응자의 비율과 특성을 보여 준다."
+  - title: "회귀단절"
+    name: rdd
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 준실험
+    menuTitle: "회귀단절"
+    description: "점수가 기준점을 넘는지에 따라 처치가 정해질 때 기준점에서의 효과를 구한다. 자료로 고른 대역폭과 강건 신뢰구간(rdrobust), 대역폭 민감도, 밀도 검정(rddensity), 공변량의 연속성, 가짜 기준점을 보여 준다."
+  - title: "인과 매개분석"
+    name: cmed
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 확장
+    menuTitle: "인과 매개분석"
+    description: "처치의 효과 가운데 매개변수를 거치는 부분(간접효과)과 나머지(직접효과)를 잠재적 결과의 뜻으로 구한다. 처치와 매개변수의 상호작용을 넣을 수 있고, 매개변수와 결과 사이의 재지 못한 혼입에 대한 민감도를 보여 준다."
+  - title: "이질적 효과"
+    name: hte
+    ns: educausal
+    category: analyses
+    menuGroup: EduCausal
+    menuSubgroup: 확장
+    menuTitle: "이질적 효과"
+    description: "처치의 효과가 사람에 따라 달라지는지 본다. 조절효과를 여러 검정에 맞게 보정하여 검정하고, 하위집단별 효과를 그리며, 인과 포리스트(grf)로 효과가 큰 사람을 찾아 따로 떼어 둔 자료에서 확인한다."
+datasets:
+  - name: "1장 방과후 수학 프로그램 (600명)"
+    path: ch01_afterschool.csv
+    description: "가상 자료. 참 효과 +4점. EduCausal > 통제변수 비교."
+    tags:
+      - "1장"
+  - name: "2장 잠재적 결과를 모두 아는 자료 (400명)"
+    path: ch02_potential.csv
+    description: "가상 자료. y1·y0 = 두 잠재적 결과, z = 실제 참여, z_random = 무작위 배정. EduCausal > 잠재적 결과."
+    tags:
+      - "2장"
+  - name: "4장 앞문 기준 (800명)"
+    path: ch04_frontdoor.csv
+    description: "가상 자료. program -> practice(1.2) -> score(2.5), 참 효과 +3.0. 혼입변수인 동기는 자료에 없다."
+    tags:
+      - "4장"
+  - name: "5장 통제변수 고르기 (1,000명)"
+    path: ch05_controls.csv
+    description: "가상 자료. 참 총효과 +5점. parent = 혼입, study = 매개, award = 충돌, pretest = 결과의 원인. EduCausal > 통제변수 비교."
+    tags:
+      - "5장"
+  - name: "5장 버클리 대학원 입학 (6개 학과 4,526명)"
+    path: ch05_berkeley.csv
+    description: "실제 자료. R 내장 자료 UCBAdmissions를 한 사람에 한 행으로 푼 것. female, dept, admit."
+    tags:
+      - "5장"
+  - name: "6장 참 구조를 아는 자료 (1,500명)"
+    path: ch06_known.csv
+    description: "가상 자료. ses -> reading, ses -> tutoring, reading -> tutoring, tutoring -> math, reading -> math. EduCausal > DAG와 자료."
+    tags:
+      - "6장"
+  - name: "6장 대학까지의 거리와 교육 연수 (미국 고교생 4,739명)"
+    path: ch06_college.csv
+    description: "실제 자료. R 패키지 AER(GPL-2 | GPL-3)의 CollegeDistance에서 변수 이름을 바꾸고 배경 지수를 만든 것."
+    tags:
+      - "6장"
+  - name: "7장 1:1 튜터링 실험 (400명)"
+    path: ch07_trial.csv
+    description: "가상 자료. assigned = 무작위 배정, attended = 실제 참여(참여의 참 효과 +4점). EduCausal > 무작위 실험."
+    tags:
+      - "7장"
+  - name: "8장 학교 40개 실험"
+    path: ch08_schools.csv
+    description: "가상 자료. 학교 단위로 배정, 참 효과 +3점. EduCausal > 집락 실험."
+    tags:
+      - "8장"
+  - name: "9장 소집단 지도 (900명)"
+    path: ch09_tutoring.csv
+    description: "가상 자료. 효과가 사전 점수에 따라 다르고 관계가 굽어 있다. EduCausal > 회귀 조정·g-계산."
+    tags:
+      - "9장"
+  - name: "10·11장 혁신학교와 학업성취도 (2,000명)"
+    path: ch10_school.csv
+    description: "가상 자료(실제 혁신학교의 효과가 아니다). EduCausal > 성향점수 매칭, 가중·층화·이중강건."
+    tags:
+      - "10장"
+  - name: "12장 진로 캠프 (1,200명)"
+    path: ch12_camp.csv
+    description: "가상 자료. 참 효과 +2점. aspiration은 재지 못했다고 가정하는 혼입변수. EduCausal > 민감도 분석."
+    tags:
+      - "12장"
+  - name: "13장 등교 시각 정책 (학교 60곳, 2011~2016년)"
+    path: ch13_start.csv
+    description: "가상 자료. 25개 학교가 2014년에 등교 시각을 늦춤. 수면시간의 참 효과 +15분. study(공부 시간)는 정책 전 추세가 다르며 참 효과 0. EduCausal > 이중차분."
+    tags:
+      - "13장"
+  - name: "13장 로드의 역설 (600명)"
+    path: ch13_lord.csv
+    description: "가상 자료. 두 학교의 출발점이 다르고 정책은 없다. gain = post - pre. EduCausal > 통제변수 비교."
+    tags:
+      - "13장"
+  - name: "14장 차례로 도입된 정책 (학교 120곳, 2011~2018년)"
+    path: ch14_staggered.csv
+    description: "가상 자료. 2013년·2016년에 시작한 학교 50곳씩, 받지 않은 학교 20곳. EduCausal > 시차 도입 이중차분."
+    tags:
+      - "14장"
+  - name: "14장 한 지역만의 정책 (지역 18곳, 2005~2019년)"
+    path: ch14_region.csv
+    description: "가상 자료. 한 지역이 2014년에 시작. 참 효과 +3. EduCausal > 합성통제."
+    tags:
+      - "14장"
+  - name: "15장 장학금 추첨 (1,500명)"
+    path: ch15_scholarship.csv
+    description: "가상 자료. lottery = 당첨, received = 실제 수혜, letter = 안내문(약한 도구). 순응자의 참 효과 -4시간. EduCausal > 도구변수."
+    tags:
+      - "15장"
+  - name: "16장 기초학력 지원 (4,000명)"
+    path: ch16_support.csv
+    description: "가상 자료. 진단 점수 60점 미만이 지원 대상. 기준점에서 참여의 참 효과 +5점. EduCausal > 회귀단절."
+    tags:
+      - "16장"
+  - name: "17장 자기효능감 프로그램 (1,000명)"
+    path: ch17_program.csv
+    description: "가상 자료. program은 무작위 배정. 참값: 전체 3.8점, 간접효과 평균 1.65점, 직접효과 평균 2.15점. EduCausal > 인과 매개분석."
+    tags:
+      - "17장"
+  - name: "18장 튜터링의 효과는 누구에게 (2,400명)"
+    path: ch18_tutoring.csv
+    description: "가상 자료. tutoring은 무작위 배정. 효과 = 1 + 4(사전 점수 55점 미만) + 2(학습 동기가 0보다 큼). EduCausal > 이질적 효과."
+    tags:
+      - "18장"
+...

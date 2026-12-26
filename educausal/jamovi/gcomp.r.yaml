@@ -1,0 +1,113 @@
+---
+name: gcomp
+title: "회귀 조정·g-계산"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: eff
+      title: "평균 처치효과(g-계산)"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "추정 대상"
+          type: text
+        - name: n
+          title: "인원"
+          type: integer
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: po
+      title: "평균 잠재적 결과"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "조건"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: cmp
+      title: "방법 비교"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "방법"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: sup
+      title: "겹침 점검"
+      type: Table
+      rows: 0
+      columns:
+        - name: var
+          title: "변수"
+          type: text
+        - name: r1
+          title: "처치 집단의 범위"
+          type: text
+        - name: r0
+          title: "비교 집단의 범위"
+          type: text
+        - name: o1
+          title: "처치 집단에서 벗어난 비율(%)"
+          type: number
+        - name: o0
+          title: "비교 집단에서 벗어난 비율(%)"
+          type: number
+        - name: smd
+          title: "표준화 평균차"
+          type: number
+    - name: fplot
+      title: "첫 공변량에 따른 집단별 회귀선(점선 = 외삽)"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 360
+      renderFun: .fplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

@@ -1,0 +1,51 @@
+title: "인과 그래프 (DAG)"
+name: dag
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  update: ./dageditor::update
+children:
+- type: LayoutBox
+  stretchFactor: 1
+  children:
+  - type: CustomControl
+    name: syntax
+    stretchFactor: 1
+    events:
+      creating: ./dageditor::editor_creating
+- type: LayoutBox
+  margin: large
+  children:
+  - type: TextBox
+    name: treat
+    format: string
+    width: large
+  - type: TextBox
+    name: outcome
+    format: string
+    width: large
+  - type: TextBox
+    name: latent
+    format: string
+    width: large
+  - type: TextBox
+    name: cond
+    format: string
+    width: large
+  - type: ComboBox
+    name: effect
+  - type: CheckBox
+    name: paths
+  - type: CheckBox
+    name: sets
+  - type: CheckBox
+    name: iv
+  - type: CheckBox
+    name: indep
+  - type: CheckBox
+    name: equiv
+  - type: CheckBox
+    name: plot
+  - type: CheckBox
+    name: apa

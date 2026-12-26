@@ -1,0 +1,97 @@
+---
+name: psmatch
+title: "성향점수 매칭"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: nsize
+      title: "표본 크기"
+      type: Table
+      rows: 0
+      columns:
+        - name: g
+          title: "집단"
+          type: text
+        - name: all
+          title: "전체"
+          type: integer
+        - name: used
+          title: "짝지음"
+          type: integer
+        - name: un
+          title: "빠짐"
+          type: integer
+        - name: ess
+          title: "유효 표본 크기"
+          type: number
+    - name: bal
+      title: "공변량 균형"
+      type: Table
+      rows: 0
+      columns:
+        - name: var
+          title: "변수"
+          type: text
+        - name: b
+          title: "표준화 평균차: 매칭 전"
+          type: number
+        - name: a
+          title: "표준화 평균차: 매칭 뒤"
+          type: number
+        - name: vb
+          title: "분산비: 매칭 전"
+          type: number
+        - name: va
+          title: "분산비: 매칭 뒤"
+          type: number
+    - name: lplot
+      title: "표준화 평균차"
+      type: Image
+      visible: (love)
+      width: 560
+      height: 340
+      renderFun: .lplot
+    - name: dplot
+      title: "성향점수의 분포"
+      type: Image
+      visible: (dist)
+      width: 560
+      height: 360
+      renderFun: .dplot
+    - name: eff
+      title: "처치효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "분석"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: t
+          title: "t"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

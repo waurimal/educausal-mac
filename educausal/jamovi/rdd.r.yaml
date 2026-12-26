@@ -1,0 +1,177 @@
+---
+name: rdd
+title: "회귀단절"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: eff
+      title: "기준점에서의 효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "내용"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: bwt
+      title: "대역폭과 인원"
+      type: Table
+      rows: 0
+      columns:
+        - name: h
+          title: "대역폭"
+          type: number
+        - name: b
+          title: "편향 추정 대역폭"
+          type: number
+        - name: nl
+          title: "기준점 미만 인원"
+          type: integer
+        - name: nr
+          title: "기준점 이상 인원"
+          type: integer
+        - name: N
+          title: "전체 인원"
+          type: integer
+    - name: bws
+      title: "대역폭 민감도(강건 신뢰구간)"
+      type: Table
+      visible: (sens)
+      rows: 0
+      columns:
+        - name: name
+          title: "대역폭"
+          type: text
+        - name: h
+          title: "h"
+          type: number
+        - name: n
+          title: "인원"
+          type: integer
+        - name: est
+          title: "추정값"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: dent
+      title: "밀도 검정"
+      type: Table
+      visible: (dens)
+      rows: 0
+      columns:
+        - name: hl
+          title: "왼쪽 대역폭"
+          type: number
+        - name: hr
+          title: "오른쪽 대역폭"
+          type: number
+        - name: nl
+          title: "왼쪽 인원"
+          type: integer
+        - name: nr
+          title: "오른쪽 인원"
+          type: integer
+        - name: t
+          title: "통계량"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: cont
+      title: "공변량의 연속성"
+      type: Table
+      visible: (covs)
+      rows: 0
+      columns:
+        - name: name
+          title: "변수"
+          type: text
+        - name: est
+          title: "기준점에서의 차이"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: fk
+      title: "가짜 기준점"
+      type: Table
+      visible: (fake)
+      rows: 0
+      columns:
+        - name: name
+          title: "기준점"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: rplot
+      title: "기준점 앞뒤의 결과(회색 = 대역폭)"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 380
+      renderFun: .rplot
+    - name: hplot
+      title: "배정변수의 분포"
+      type: Image
+      visible: (hist)
+      width: 560
+      height: 280
+      renderFun: .hplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

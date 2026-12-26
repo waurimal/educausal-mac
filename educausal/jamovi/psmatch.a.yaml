@@ -1,0 +1,82 @@
+---
+name: psmatch
+title: "성향점수 매칭"
+menuGroup: EduCausal
+version: '0.4.4'
+jas: '1.2'
+description:
+    main: "성향점수나 마할라노비스 거리로 비슷한 사람끼리 짝지어 비교한다. 매칭 전후의 균형과 분포를 보여 주고, 짝을 고려한 강건 표준오차로 효과를 추정한다. MatchIt 패키지를 쓴다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: z
+      title: "처치 변수"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: covs
+      title: "공변량(통제변수)"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: estimand
+      title: "추정 대상"
+      type: List
+      options:
+        - name: ATT
+          title: "ATT"
+        - name: ATC
+          title: "ATU"
+      default: ATT
+    - name: distance
+      title: "거리"
+      type: List
+      options:
+        - name: ps
+          title: "성향점수(로짓)"
+        - name: mahal
+          title: "마할라노비스 거리"
+      default: ps
+    - name: ratio
+      title: "한 사람에 짝지을 인원"
+      type: Integer
+      default: 1
+      min: 1
+      max: 10
+    - name: caliper
+      title: "캘리퍼(표준편차 단위, 0 = 쓰지 않음)"
+      type: Number
+      default: 0.2
+      min: 0
+      max: 5
+    - name: replace
+      title: "비교 대상을 다시 쓰기(복원)"
+      type: Bool
+      default: false
+    - name: seed
+      title: "난수 시드"
+      type: Integer
+      default: 1234
+      min: 1
+      max: 999999
+    - name: love
+      title: "균형 그림"
+      type: Bool
+      default: true
+    - name: dist
+      title: "분포 그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

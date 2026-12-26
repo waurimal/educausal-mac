@@ -1,0 +1,60 @@
+---
+name: potential
+title: "잠재적 결과"
+menuGroup: EduCausal
+version: '0.4.4'
+jas: '1.2'
+description:
+    main: "두 잠재적 결과를 모두 아는 가상 자료에서 평균 처치효과(ATE·ATT·ATU)를 구하고, 단순 평균 차이를 효과와 편향으로 나눈다. 무작위 배정을 되풀이하면 평균 차이가 어떻게 달라지는지도 보여 준다."
+options:
+    - name: data
+      type: Data
+    - name: y1
+      title: "처치를 받을 때의 결과 Y(1)"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: y0
+      title: "받지 않을 때의 결과 Y(0)"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: z
+      title: "실제 처치 (0·1)"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: nshow
+      title: "표에 보일 사람 수"
+      type: Integer
+      default: 8
+      min: 0
+      max: 50
+    - name: mask
+      title: "관찰할 수 없는 값을 ?로 가리기"
+      type: Bool
+      default: true
+    - name: rerand
+      title: "무작위로 다시 배정하기"
+      type: Bool
+      default: true
+    - name: reps
+      title: "되풀이 횟수"
+      type: Integer
+      default: 1000
+      min: 100
+      max: 10000
+    - name: seed
+      title: "난수 시드"
+      type: Integer
+      default: 1234
+      min: 1
+      max: 999999
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

@@ -1,0 +1,65 @@
+title: "회귀단절"
+name: rdd
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: "결과 변수"
+    children:
+    - type: VariablesListBox
+      name: dep
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: "배정변수(점수)"
+    children:
+    - type: VariablesListBox
+      name: rv
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: "실제로 받은 처치 (퍼지 설계)"
+    children:
+    - type: VariablesListBox
+      name: recv
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: "연속성을 점검할 공변량"
+    children:
+    - type: VariablesListBox
+      name: covs
+      isTarget: true
+- type: LayoutBox
+  margin: large
+  children:
+  - type: TextBox
+    name: cut
+    format: number
+  - type: ComboBox
+    name: side
+  - type: TextBox
+    name: bw
+    format: number
+  - type: ComboBox
+    name: kernel
+  - type: TextBox
+    name: order
+    format: number
+  - type: CheckBox
+    name: sens
+  - type: CheckBox
+    name: dens
+  - type: CheckBox
+    name: fake
+  - type: CheckBox
+    name: plot
+  - type: CheckBox
+    name: hist
+  - type: CheckBox
+    name: apa

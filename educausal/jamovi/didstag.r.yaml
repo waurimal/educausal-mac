@@ -1,0 +1,118 @@
+---
+name: didstag
+title: "시차 도입 이중차분"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: coh
+      title: "처치 시작 시점별 개체"
+      type: Table
+      rows: 0
+      columns:
+        - name: g
+          title: "시작 시점"
+          type: text
+        - name: n
+          title: "개체 수"
+          type: integer
+        - name: pre
+          title: "처치 전 시점 수"
+          type: integer
+        - name: post
+          title: "처치 뒤 시점 수"
+          type: integer
+    - name: eff
+      title: "평균 효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "방법"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: ev
+      title: "경과한 시점에 따른 효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: e
+          title: "경과한 시점"
+          type: integer
+        - name: ng
+          title: "집단 수"
+          type: integer
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: gt
+      title: "집단-시점 효과 ATT(g, t)"
+      type: Table
+      visible: (gtab)
+      rows: 0
+      columns:
+        - name: g
+          title: "시작 시점(g)"
+          type: text
+        - name: t
+          title: "시점(t)"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: tplot
+      title: "시작 시점별 추이"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 380
+      renderFun: .tplot
+    - name: eplot
+      title: "경과한 시점에 따른 효과"
+      type: Image
+      visible: (evp)
+      width: 560
+      height: 360
+      renderFun: .eplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

@@ -1,0 +1,76 @@
+---
+name: adjcomp
+title: "통제변수 비교"
+jrs: '1.1'
+items:
+    - name: tab
+      title: "통제변수에 따른 처치효과 추정값"
+      type: Table
+      rows: 0
+      columns:
+        - name: set
+          title: "통제한 변수"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: t
+          title: "t"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: diff
+          title: "조정 전과의 차이"
+          type: number
+        - name: n
+          title: "인원"
+          type: integer
+    - name: stab
+      title: "층별 비교"
+      type: Table
+      visible: (strata)
+      rows: 0
+      columns:
+        - name: s
+          title: "층"
+          type: text
+        - name: n0
+          title: "비교 집단 인원"
+          type: integer
+        - name: m0
+          title: "비교 집단 평균"
+          type: number
+        - name: n1
+          title: "처치 집단 인원"
+          type: integer
+        - name: m1
+          title: "처치 집단 평균"
+          type: number
+        - name: d
+          title: "차이"
+          type: number
+    - name: cplot
+      title: "처치효과 추정값과 95% 신뢰구간"
+      type: Image
+      visible: (plot)
+      width: 580
+      height: 340
+      renderFun: .cplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

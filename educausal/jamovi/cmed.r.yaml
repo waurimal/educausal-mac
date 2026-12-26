@@ -1,0 +1,140 @@
+---
+name: cmed
+title: "인과 매개분석"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: eff
+      title: "매개효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "효과"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: coefs
+      title: "경로의 회귀계수"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "경로"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: cmp
+      title: "간접효과를 구하는 방법 비교"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "방법"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: cde
+      title: "통제된 직접효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "매개변수를 고정한 값"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: sens
+      title: "간접효과의 민감도"
+      type: Table
+      visible: (sens)
+      rows: 0
+      columns:
+        - name: rho
+          title: "ρ"
+          type: number
+        - name: est
+          title: "간접효과"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: dplot
+      title: "효과의 분해"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 240
+      renderFun: .dplot
+    - name: splot
+      title: "간접효과의 민감도"
+      type: Image
+      visible: (sens)
+      width: 560
+      height: 340
+      renderFun: .splot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

@@ -1,0 +1,117 @@
+---
+name: synth
+title: "합성통제"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: main
+      title: "효과와 적합"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "내용"
+          type: text
+        - name: v
+          title: "값"
+          type: number
+    - name: wts
+      title: "합성통제의 가중치"
+      type: Table
+      rows: 0
+      columns:
+        - name: id
+          title: "지역"
+          type: text
+        - name: w
+          title: "가중치"
+          type: number
+    - name: fit
+      title: "정책 전 특성"
+      type: Table
+      rows: 0
+      columns:
+        - name: var
+          title: "변수"
+          type: text
+        - name: tr
+          title: "정책을 받은 곳"
+          type: number
+        - name: sy
+          title: "합성통제"
+          type: number
+        - name: av
+          title: "비교 후보의 평균"
+          type: number
+    - name: gap
+      title: "시점별 결과"
+      type: Table
+      rows: 0
+      columns:
+        - name: t
+          title: "시점"
+          type: text
+        - name: ph
+          title: "구분"
+          type: text
+        - name: y
+          title: "실제 값"
+          type: number
+        - name: sy
+          title: "합성통제"
+          type: number
+        - name: d
+          title: "차이"
+          type: number
+    - name: pla
+      title: "위약 검정"
+      type: Table
+      visible: (placebo)
+      rows: 0
+      columns:
+        - name: id
+          title: "지역"
+          type: text
+        - name: e
+          title: "정책 뒤 평균 차이"
+          type: number
+        - name: r0
+          title: "정책 전 RMSPE"
+          type: number
+        - name: ratio
+          title: "비"
+          type: number
+    - name: loot
+      title: "한 곳씩 빼 보기"
+      type: Table
+      visible: (loo)
+      rows: 0
+      columns:
+        - name: id
+          title: "뺀 곳"
+          type: text
+        - name: e
+          title: "효과"
+          type: number
+    - name: splot
+      title: "실제 값과 합성통제"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 380
+      renderFun: .splot
+    - name: gplot
+      title: "차이와 위약 차이"
+      type: Image
+      visible: (plot && placebo)
+      width: 560
+      height: 360
+      renderFun: .gplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

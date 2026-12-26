@@ -1,0 +1,82 @@
+---
+name: dagdata
+title: "DAG와 자료"
+menuGroup: EduCausal
+version: '0.4.4'
+jas: '1.2'
+description:
+    main: "인과 그래프가 자료와 맞는지 조건부 독립성으로 점검하고, 조정 집합마다 처치효과를 추정한다. 같은 그래프를 경로모형으로 추정하거나, PC 알고리즘으로 자료에서 그래프를 찾아 비교할 수 있다."
+options:
+    - name: data
+      type: Data
+    - name: vars
+      title: "그래프에 나오는 변수"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: syntax
+      type: String
+      hidden: true
+      default: ''
+    - name: code
+      type: String
+      hidden: true
+      default: ''
+    - name: toggle
+      type: Bool
+      hidden: true
+      default: false
+    - name: treat
+      title: "처치 변수 이름"
+      type: String
+      default: ''
+    - name: outcome
+      title: "결과 변수 이름"
+      type: String
+      default: ''
+    - name: latent
+      title: "관찰하지 못한 변수 (쉼표로 구분)"
+      type: String
+      default: ''
+    - name: test
+      title: "독립성 점검"
+      type: Bool
+      default: true
+    - name: rmin
+      title: "어긋남으로 볼 상관의 크기"
+      type: Number
+      default: 0.1
+      min: 0
+      max: 1
+    - name: est
+      title: "조정 집합별 효과"
+      type: Bool
+      default: true
+    - name: plot
+      title: "그래프"
+      type: Bool
+      default: true
+    - name: path
+      title: "경로모형으로 추정"
+      type: Bool
+      default: false
+    - name: disc
+      title: "자료에서 그래프 찾기 (PC 알고리즘)"
+      type: Bool
+      default: false
+    - name: alpha
+      title: "유의수준"
+      type: Number
+      default: 0.01
+      min: 0.0001
+      max: 0.2
+    - name: tiers
+      title: "시간 순서 (앞 | 뒤)"
+      type: String
+      default: ''
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

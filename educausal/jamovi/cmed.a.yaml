@@ -1,0 +1,64 @@
+---
+name: cmed
+title: "인과 매개분석"
+menuGroup: EduCausal
+version: '0.4.4'
+jas: '1.2'
+description:
+    main: "처치의 효과 가운데 매개변수를 거치는 부분(간접효과)과 나머지(직접효과)를 잠재적 결과의 뜻으로 구한다. 처치와 매개변수의 상호작용을 넣을 수 있고, 매개변수와 결과 사이의 재지 못한 혼입에 대한 민감도를 보여 준다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: z
+      title: "처치 변수"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: med
+      title: "매개변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: covs
+      title: "공변량(통제변수)"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: inter
+      title: "처치 × 매개변수 상호작용"
+      type: Bool
+      default: true
+    - name: reps
+      title: "붓스트랩 횟수"
+      type: Integer
+      default: 1000
+      min: 100
+      max: 10000
+    - name: seed
+      title: "난수 시드"
+      type: Integer
+      default: 1234
+      min: 1
+      max: 999999
+    - name: sens
+      title: "민감도 분석"
+      type: Bool
+      default: true
+    - name: plot
+      title: "효과 그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

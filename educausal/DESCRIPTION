@@ -1,0 +1,20 @@
+Package: educausal
+Type: Package
+Title: Causal Inference Tools for Educational Research in jamovi
+Version: 0.4.4
+Author: Hyunseok Kwak
+Maintainer: Hyunseok Kwak <noreply@example.com>
+Description: Analyses used in the textbook "Causal Inference for
+        Educational Research with jamovi": potential outcomes, causal
+        graphs (DAG), checking a DAG against data, comparison of
+        control variable sets, randomized and cluster-randomized
+        experiments, power, regression adjustment, propensity score
+        matching and weighting, sensitivity analysis,
+        difference-in-differences, synthetic control, instrumental
+        variables, regression discontinuity, causal mediation, and
+        heterogeneous treatment effects.
+License: GPL (>= 2)
+Encoding: UTF-8
+LazyData: false
+Imports: jmvcore (>= 2.3.0), R6, ggplot2, dagitty, bnlearn, lavaan, nlme,
+        MatchIt, rdrobust, rddensity, grf

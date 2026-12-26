@@ -1,0 +1,69 @@
+---
+name: hte
+title: "이질적 효과"
+menuGroup: EduCausal
+version: '0.4.4'
+jas: '1.2'
+description:
+    main: "처치의 효과가 사람에 따라 달라지는지 본다. 조절효과를 여러 검정에 맞게 보정하여 검정하고, 하위집단별 효과를 그리며, 인과 포리스트(grf)로 효과가 큰 사람을 찾아 따로 떼어 둔 자료에서 확인한다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: z
+      title: "처치 변수"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: mods
+      title: "효과를 달라지게 할 만한 변수"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: covs
+      title: "공변량(통제변수)"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: design
+      title: "처치를 정한 방법"
+      type: List
+      options:
+        - name: rct
+          title: "무작위 배정"
+        - name: obs
+          title: "관찰연구(확률을 추정)"
+      default: rct
+    - name: forest
+      title: "인과 포리스트"
+      type: Bool
+      default: false
+    - name: trees
+      title: "나무의 수"
+      type: Integer
+      default: 2000
+      min: 200
+      max: 10000
+    - name: seed
+      title: "난수 시드"
+      type: Integer
+      default: 1234
+      min: 1
+      max: 999999
+    - name: plot
+      title: "하위집단 그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

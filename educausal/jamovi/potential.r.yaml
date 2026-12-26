@@ -1,0 +1,89 @@
+---
+name: potential
+title: "잠재적 결과"
+jrs: '1.1'
+items:
+    - name: people
+      title: "사람별 잠재적 결과"
+      type: Table
+      rows: 0
+      columns:
+        - name: id
+          title: "번호"
+          type: integer
+        - name: y1
+          title: "Y(1)"
+          type: text
+        - name: y0
+          title: "Y(0)"
+          type: text
+        - name: eff
+          title: "Y(1) − Y(0)"
+          type: text
+        - name: z
+          title: "처치"
+          type: integer
+        - name: y
+          title: "관찰된 Y"
+          type: number
+    - name: effects
+      title: "처치효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "추정 대상"
+          type: text
+        - name: who
+          title: "대상"
+          type: text
+        - name: n
+          title: "인원"
+          type: integer
+        - name: m1
+          title: "평균 Y(1)"
+          type: number
+        - name: m0
+          title: "평균 Y(0)"
+          type: number
+        - name: eff
+          title: "효과"
+          type: number
+    - name: decomp
+      title: "단순 평균 차이의 분해"
+      type: Table
+      rows: 0
+      columns:
+        - name: part
+          title: "구성"
+          type: text
+        - name: form
+          title: "식"
+          type: text
+        - name: val
+          title: "값"
+          type: number
+    - name: rr
+      title: "무작위 배정을 되풀이한 결과"
+      type: Table
+      visible: (rerand)
+      rows: 0
+      columns:
+        - name: q
+          title: "내용"
+          type: text
+        - name: val
+          title: "값"
+          type: number
+    - name: rplot
+      title: "무작위 배정마다 얻은 평균 차이의 분포"
+      type: Image
+      visible: (rerand)
+      width: 560
+      height: 340
+      renderFun: .rplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

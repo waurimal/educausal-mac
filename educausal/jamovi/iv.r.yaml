@@ -1,0 +1,121 @@
+---
+name: iv
+title: "도구변수"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: fs
+      title: "1단계: 도구변수가 처치를 바꾼 정도"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "도구변수"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: t
+          title: "t"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: eff
+      title: "처치효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "방법"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: t
+          title: "t"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: test
+      title: "검정"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "검정"
+          type: text
+        - name: s
+          title: "통계량"
+          type: text
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: typ
+      title: "도구에 대한 반응 유형"
+      type: Table
+      visible: (ctype)
+      rows: 0
+      columns:
+        - name: name
+          title: "유형"
+          type: text
+        - name: v
+          title: "비율(%)"
+          type: number
+    - name: chr
+      title: "순응자의 특성"
+      type: Table
+      visible: (ctype)
+      rows: 0
+      columns:
+        - name: var
+          title: "변수"
+          type: text
+        - name: a
+          title: "전체 평균"
+          type: number
+        - name: c
+          title: "순응자 평균"
+          type: number
+    - name: cplot
+      title: "회귀분석과 도구변수 추정값"
+      type: Image
+      visible: (plot)
+      width: 520
+      height: 240
+      renderFun: .cplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

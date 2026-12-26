@@ -1,0 +1,105 @@
+---
+name: did
+title: "이중차분"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: means
+      title: "집단과 시기에 따른 평균"
+      type: Table
+      rows: 0
+      columns:
+        - name: g
+          title: "집단"
+          type: text
+        - name: n
+          title: "n"
+          type: integer
+        - name: pre
+          title: "정책 전"
+          type: number
+        - name: post
+          title: "정책 뒤"
+          type: number
+        - name: d
+          title: "변화"
+          type: number
+    - name: eff
+      title: "이중차분 추정값"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "모형"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: t
+          title: "t"
+          type: number
+        - name: df
+          title: "자유도"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: ev
+      title: "시점별 추정값(기준 = 정책 직전 시점)"
+      type: Table
+      rows: 0
+      columns:
+        - name: t
+          title: "시점"
+          type: text
+        - name: ph
+          title: "구분"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: tplot
+      title: "집단별 추이(점선 = 정책이 없었을 때의 예상)"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 380
+      renderFun: .tplot
+    - name: eplot
+      title: "시점별 추정값"
+      type: Image
+      visible: (evp)
+      width: 560
+      height: 360
+      renderFun: .eplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

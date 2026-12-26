@@ -1,0 +1,96 @@
+---
+name: rdd
+title: "회귀단절"
+menuGroup: EduCausal
+version: '0.4.4'
+jas: '1.2'
+description:
+    main: "점수가 기준점을 넘는지에 따라 처치가 정해질 때 기준점에서의 효과를 구한다. 자료로 고른 대역폭과 강건 신뢰구간(rdrobust), 대역폭 민감도, 밀도 검정(rddensity), 공변량의 연속성, 가짜 기준점을 보여 준다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: rv
+      title: "배정변수(점수)"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: recv
+      title: "실제로 받은 처치 (퍼지 설계)"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: covs
+      title: "연속성을 점검할 공변량"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: cut
+      title: "기준점"
+      type: Number
+      default: 0
+      min: -1000000
+      max: 1000000
+    - name: side
+      title: "처치를 받는 쪽"
+      type: List
+      options:
+        - name: above
+          title: "기준점 이상"
+        - name: below
+          title: "기준점 미만"
+      default: above
+    - name: bw
+      title: "대역폭 (0 = 자동)"
+      type: Number
+      default: 0
+      min: 0
+      max: 1000000
+    - name: kernel
+      title: "가중 방법"
+      type: List
+      options:
+        - name: triangular
+          title: "삼각"
+        - name: uniform
+          title: "균등"
+      default: triangular
+    - name: order
+      title: "다항식의 차수"
+      type: Integer
+      default: 1
+      min: 1
+      max: 2
+    - name: sens
+      title: "대역폭 민감도"
+      type: Bool
+      default: true
+    - name: dens
+      title: "밀도(조작) 검정"
+      type: Bool
+      default: true
+    - name: fake
+      title: "가짜 기준점"
+      type: Bool
+      default: false
+    - name: plot
+      title: "회귀단절 그림"
+      type: Bool
+      default: true
+    - name: hist
+      title: "배정변수의 분포"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

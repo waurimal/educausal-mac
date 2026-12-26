@@ -1,0 +1,79 @@
+---
+name: psweight
+title: "가중·층화·이중강건"
+menuGroup: EduCausal
+version: '0.4.4'
+jas: '1.2'
+description:
+    main: "성향점수로 가중치를 만들어 두 집단을 맞춘다. 가중치와 균형을 점검하고 층화, 역확률 가중, 회귀 조정, 이중강건 추정의 결과를 한 표에서 견준다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: z
+      title: "처치 변수"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: covs
+      title: "공변량(통제변수)"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: estimand
+      title: "추정 대상"
+      type: List
+      options:
+        - name: ATE
+          title: "ATE"
+        - name: ATT
+          title: "ATT"
+        - name: ATU
+          title: "ATU"
+        - name: ATO
+          title: "ATO(중첩 가중)"
+      default: ATE
+    - name: trim
+      title: "가중치를 자를 백분위수(100 = 자르지 않음)"
+      type: Number
+      default: 100
+      min: 80
+      max: 100
+    - name: strata
+      title: "층의 수"
+      type: Integer
+      default: 5
+      min: 2
+      max: 20
+    - name: reps
+      title: "붓스트랩 횟수"
+      type: Integer
+      default: 1000
+      min: 100
+      max: 10000
+    - name: seed
+      title: "난수 시드"
+      type: Integer
+      default: 1234
+      min: 1
+      max: 999999
+    - name: love
+      title: "균형 그림"
+      type: Bool
+      default: true
+    - name: dist
+      title: "성향점수 분포"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

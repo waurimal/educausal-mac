@@ -1,0 +1,162 @@
+---
+name: dagdata
+title: "DAG와 자료"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: dplot
+      title: "인과 그래프"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 360
+      renderFun: .dplot
+    - name: ttab
+      title: "독립성 점검"
+      type: Table
+      visible: (test)
+      rows: 0
+      columns:
+        - name: ind
+          title: "그래프가 뜻하는 독립성"
+          type: text
+        - name: z
+          title: "통제한 변수"
+          type: text
+        - name: r
+          title: "편상관"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: padj
+          title: "p (Holm)"
+          type: number
+          format: zto,pvalue
+        - name: res
+          title: "판정"
+          type: text
+    - name: estt
+      title: "조정 집합별 처치효과"
+      type: Table
+      visible: (est)
+      rows: 0
+      columns:
+        - name: set
+          title: "통제한 변수"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: t
+          title: "t"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: n
+          title: "인원"
+          type: integer
+    - name: fit
+      title: "경로모형의 적합도"
+      type: Table
+      visible: (path)
+      rows: 0
+      columns:
+        - name: chisq
+          title: "χ²"
+          type: number
+        - name: df
+          title: "자유도"
+          type: integer
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: cfi
+          title: "CFI"
+          type: number
+        - name: rmsea
+          title: "RMSEA"
+          type: number
+        - name: srmr
+          title: "SRMR"
+          type: number
+    - name: ptab
+      title: "경로계수"
+      type: Table
+      visible: (path)
+      rows: 0
+      columns:
+        - name: edge
+          title: "화살표"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: std
+          title: "표준화 계수"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: disct
+      title: "자료에서 찾은 화살표"
+      type: Table
+      visible: (disc)
+      rows: 0
+      columns:
+        - name: edge
+          title: "연결"
+          type: text
+        - name: dag
+          title: "연구자의 그래프"
+          type: text
+    - name: pplot
+      title: "자료에서 찾은 그래프"
+      type: Image
+      visible: (disc)
+      width: 560
+      height: 360
+      renderFun: .pplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

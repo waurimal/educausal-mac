@@ -1,0 +1,177 @@
+---
+name: hte
+title: "이질적 효과"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: ate
+      title: "평균 효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "방법"
+          type: text
+        - name: n
+          title: "인원"
+          type: integer
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: mod
+      title: "조절효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "변수"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: padj
+          title: "p(보정)"
+          type: number
+          format: zto,pvalue
+    - name: sub
+      title: "하위집단별 효과"
+      type: Table
+      rows: 0
+      columns:
+        - name: var
+          title: "변수"
+          type: text
+        - name: level
+          title: "집단"
+          type: text
+        - name: n
+          title: "인원"
+          type: integer
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: splot
+      title: "하위집단별 효과"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 420
+      renderFun: .splot
+    - name: gate
+      title: "예측한 순위에 따른 효과"
+      type: Table
+      visible: (forest)
+      rows: 0
+      columns:
+        - name: name
+          title: "집단"
+          type: text
+        - name: n
+          title: "인원"
+          type: integer
+        - name: pred
+          title: "예측한 효과"
+          type: number
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: cal
+      title: "포리스트의 보정 검정"
+      type: Table
+      visible: (forest)
+      rows: 0
+      columns:
+        - name: name
+          title: "내용"
+          type: text
+        - name: est
+          title: "계수"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: prof
+      title: "변수의 중요도와 두 집단의 평균"
+      type: Table
+      visible: (forest)
+      rows: 0
+      columns:
+        - name: var
+          title: "변수"
+          type: text
+        - name: imp
+          title: "중요도"
+          type: number
+        - name: lo3
+          title: "효과가 작은 1/3의 평균"
+          type: number
+        - name: hi3
+          title: "효과가 큰 1/3의 평균"
+          type: number
+    - name: gplot
+      title: "예측한 순위에 따른 효과"
+      type: Image
+      visible: (forest)
+      width: 560
+      height: 340
+      renderFun: .gplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

@@ -1,0 +1,63 @@
+title: "DAG와 자료"
+name: dagdata
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  update: ./dageditor::update
+children:
+- type: VariableSupplier
+  persistentItems: false
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: "그래프에 나오는 변수"
+    children:
+    - type: VariablesListBox
+      name: vars
+      isTarget: true
+- type: LayoutBox
+  stretchFactor: 1
+  children:
+  - type: CustomControl
+    name: syntax
+    stretchFactor: 1
+    events:
+      creating: ./dageditor::editor_creating
+- type: LayoutBox
+  margin: large
+  children:
+  - type: TextBox
+    name: treat
+    format: string
+    width: large
+  - type: TextBox
+    name: outcome
+    format: string
+    width: large
+  - type: TextBox
+    name: latent
+    format: string
+    width: large
+  - type: CheckBox
+    name: test
+  - type: TextBox
+    name: rmin
+    format: number
+  - type: CheckBox
+    name: est
+  - type: CheckBox
+    name: plot
+  - type: CheckBox
+    name: path
+  - type: CheckBox
+    name: disc
+  - type: TextBox
+    name: alpha
+    format: number
+  - type: TextBox
+    name: tiers
+    format: string
+    width: largest
+  - type: CheckBox
+    name: apa

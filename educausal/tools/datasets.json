@@ -1,0 +1,22 @@
+[
+{"name": "1장 방과후 수학 프로그램 (600명)", "path": "ch01_afterschool.csv", "desc": "가상 자료. 참 효과 +4점. EduCausal > 통제변수 비교.", "tag": "1장"},
+{"name": "2장 잠재적 결과를 모두 아는 자료 (400명)", "path": "ch02_potential.csv", "desc": "가상 자료. y1·y0 = 두 잠재적 결과, z = 실제 참여, z_random = 무작위 배정. EduCausal > 잠재적 결과.", "tag": "2장"},
+{"name": "4장 앞문 기준 (800명)", "path": "ch04_frontdoor.csv", "desc": "가상 자료. program -> practice(1.2) -> score(2.5), 참 효과 +3.0. 혼입변수인 동기는 자료에 없다.", "tag": "4장"},
+{"name": "5장 통제변수 고르기 (1,000명)", "path": "ch05_controls.csv", "desc": "가상 자료. 참 총효과 +5점. parent = 혼입, study = 매개, award = 충돌, pretest = 결과의 원인. EduCausal > 통제변수 비교.", "tag": "5장"},
+{"name": "5장 버클리 대학원 입학 (6개 학과 4,526명)", "path": "ch05_berkeley.csv", "desc": "실제 자료. R 내장 자료 UCBAdmissions를 한 사람에 한 행으로 푼 것. female, dept, admit.", "tag": "5장"},
+{"name": "6장 참 구조를 아는 자료 (1,500명)", "path": "ch06_known.csv", "desc": "가상 자료. ses -> reading, ses -> tutoring, reading -> tutoring, tutoring -> math, reading -> math. EduCausal > DAG와 자료.", "tag": "6장"},
+{"name": "6장 대학까지의 거리와 교육 연수 (미국 고교생 4,739명)", "path": "ch06_college.csv", "desc": "실제 자료. R 패키지 AER(GPL-2 | GPL-3)의 CollegeDistance에서 변수 이름을 바꾸고 배경 지수를 만든 것.", "tag": "6장"},
+{"name": "7장 1:1 튜터링 실험 (400명)", "path": "ch07_trial.csv", "desc": "가상 자료. assigned = 무작위 배정, attended = 실제 참여(참여의 참 효과 +4점). EduCausal > 무작위 실험.", "tag": "7장"},
+{"name": "8장 학교 40개 실험", "path": "ch08_schools.csv", "desc": "가상 자료. 학교 단위로 배정, 참 효과 +3점. EduCausal > 집락 실험.", "tag": "8장"},
+{"name": "9장 소집단 지도 (900명)", "path": "ch09_tutoring.csv", "desc": "가상 자료. 효과가 사전 점수에 따라 다르고 관계가 굽어 있다. EduCausal > 회귀 조정·g-계산.", "tag": "9장"},
+{"name": "10·11장 혁신학교와 학업성취도 (2,000명)", "path": "ch10_school.csv", "desc": "가상 자료(실제 혁신학교의 효과가 아니다). EduCausal > 성향점수 매칭, 가중·층화·이중강건.", "tag": "10장"},
+{"name": "12장 진로 캠프 (1,200명)", "path": "ch12_camp.csv", "desc": "가상 자료. 참 효과 +2점. aspiration은 재지 못했다고 가정하는 혼입변수. EduCausal > 민감도 분석.", "tag": "12장"},
+{"name": "13장 등교 시각 정책 (학교 60곳, 2011~2016년)", "path": "ch13_start.csv", "desc": "가상 자료. 25개 학교가 2014년에 등교 시각을 늦춤. 수면시간의 참 효과 +15분. study(공부 시간)는 정책 전 추세가 다르며 참 효과 0. EduCausal > 이중차분.", "tag": "13장"},
+{"name": "13장 로드의 역설 (600명)", "path": "ch13_lord.csv", "desc": "가상 자료. 두 학교의 출발점이 다르고 정책은 없다. gain = post - pre. EduCausal > 통제변수 비교.", "tag": "13장"},
+{"name": "14장 차례로 도입된 정책 (학교 120곳, 2011~2018년)", "path": "ch14_staggered.csv", "desc": "가상 자료. 2013년·2016년에 시작한 학교 50곳씩, 받지 않은 학교 20곳. EduCausal > 시차 도입 이중차분.", "tag": "14장"},
+{"name": "14장 한 지역만의 정책 (지역 18곳, 2005~2019년)", "path": "ch14_region.csv", "desc": "가상 자료. 한 지역이 2014년에 시작. 참 효과 +3. EduCausal > 합성통제.", "tag": "14장"},
+{"name": "15장 장학금 추첨 (1,500명)", "path": "ch15_scholarship.csv", "desc": "가상 자료. lottery = 당첨, received = 실제 수혜, letter = 안내문(약한 도구). 순응자의 참 효과 -4시간. EduCausal > 도구변수.", "tag": "15장"},
+{"name": "16장 기초학력 지원 (4,000명)", "path": "ch16_support.csv", "desc": "가상 자료. 진단 점수 60점 미만이 지원 대상. 기준점에서 참여의 참 효과 +5점. EduCausal > 회귀단절.", "tag": "16장"},
+{"name": "17장 자기효능감 프로그램 (1,000명)", "path": "ch17_program.csv", "desc": "가상 자료. program은 무작위 배정. 참값: 전체 3.8점, 간접효과 평균 1.65점, 직접효과 평균 2.15점. EduCausal > 인과 매개분석.", "tag": "17장"},
+{"name": "18장 튜터링의 효과는 누구에게 (2,400명)", "path": "ch18_tutoring.csv", "desc": "가상 자료. tutoring은 무작위 배정. 효과 = 1 + 4(사전 점수 55점 미만) + 2(학습 동기가 0보다 큼). EduCausal > 이질적 효과.", "tag": "18장"}
+]

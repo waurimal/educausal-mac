@@ -1,0 +1,113 @@
+---
+name: psweight
+title: "가중·층화·이중강건"
+jrs: '1.1'
+items:
+    - name: msg
+      title: ""
+      type: Html
+      visible: false
+    - name: wts
+      title: "가중치"
+      type: Table
+      rows: 0
+      columns:
+        - name: g
+          title: "집단"
+          type: text
+        - name: n
+          title: "인원"
+          type: integer
+        - name: min
+          title: "최솟값"
+          type: number
+        - name: med
+          title: "중앙값"
+          type: number
+        - name: max
+          title: "최댓값"
+          type: number
+        - name: ess
+          title: "유효 표본 크기"
+          type: number
+    - name: bal
+      title: "공변량 균형"
+      type: Table
+      rows: 0
+      columns:
+        - name: var
+          title: "변수"
+          type: text
+        - name: b
+          title: "표준화 평균차: 가중 전"
+          type: number
+        - name: a
+          title: "표준화 평균차: 가중 뒤"
+          type: number
+        - name: vb
+          title: "분산비: 가중 전"
+          type: number
+        - name: va
+          title: "분산비: 가중 뒤"
+          type: number
+    - name: lplot
+      title: "표준화 평균차"
+      type: Image
+      visible: (love)
+      width: 560
+      height: 340
+      renderFun: .lplot
+    - name: dplot
+      title: "성향점수의 분포"
+      type: Image
+      visible: (dist)
+      width: 560
+      height: 360
+      renderFun: .dplot
+    - name: eff
+      title: "처치효과: 방법 비교"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "방법"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: str
+      title: "층별 비교"
+      type: Table
+      rows: 0
+      columns:
+        - name: s
+          title: "층"
+          type: integer
+        - name: rng
+          title: "성향점수"
+          type: text
+        - name: n1
+          title: "처치 인원"
+          type: integer
+        - name: n0
+          title: "비교 인원"
+          type: integer
+        - name: d
+          title: "평균 차이"
+          type: number
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

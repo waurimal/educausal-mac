@@ -1,0 +1,77 @@
+---
+name: dag
+title: "인과 그래프 (DAG)"
+menuGroup: EduCausal
+version: '0.4.4'
+jas: '1.2'
+description:
+    main: "화살표를 글로 적으면 인과 그래프를 그리고, 처치와 결과 사이의 경로, 최소 조정 집합, 도구변수, 자료로 검증할 수 있는 독립성, 방향을 바꿔도 구별되지 않는 화살표를 알려 준다. 자료가 없어도 쓸 수 있다."
+options:
+    - name: data
+      type: Data
+    - name: syntax
+      type: String
+      hidden: true
+      default: ''
+    - name: code
+      type: String
+      hidden: true
+      default: ''
+    - name: toggle
+      type: Bool
+      hidden: true
+      default: false
+    - name: treat
+      title: "처치 변수 이름"
+      type: String
+      default: ''
+    - name: outcome
+      title: "결과 변수 이름"
+      type: String
+      default: ''
+    - name: latent
+      title: "관찰하지 못한 변수 (쉼표로 구분)"
+      type: String
+      default: ''
+    - name: cond
+      title: "통제한 변수 (쉼표로 구분)"
+      type: String
+      default: ''
+    - name: effect
+      title: "효과의 종류"
+      type: List
+      options:
+        - name: total
+          title: "총효과"
+        - name: direct
+          title: "직접효과"
+      default: total
+    - name: paths
+      title: "경로"
+      type: Bool
+      default: true
+    - name: sets
+      title: "조정 집합"
+      type: Bool
+      default: true
+    - name: iv
+      title: "도구변수"
+      type: Bool
+      default: false
+    - name: indep
+      title: "검증할 수 있는 독립성"
+      type: Bool
+      default: false
+    - name: equiv
+      title: "방향을 구별할 수 없는 화살표"
+      type: Bool
+      default: false
+    - name: plot
+      title: "그래프"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...
