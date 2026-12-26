@@ -2,7 +2,7 @@
 name: rdd
 title: "회귀단절"
 menuGroup: EduCausal
-version: '0.4.4'
+version: '0.4.5'
 jas: '1.2'
 description:
     main: "점수가 기준점을 넘는지에 따라 처치가 정해질 때 기준점에서의 효과를 구한다. 자료로 고른 대역폭과 강건 신뢰구간(rdrobust), 대역폭 민감도, 밀도 검정(rddensity), 공변량의 연속성, 가짜 기준점을 보여 준다."

@@ -2,7 +2,7 @@
 name: dag
 title: "인과 그래프 (DAG)"
 menuGroup: EduCausal
-version: '0.4.4'
+version: '0.4.5'
 jas: '1.2'
 description:
     main: "화살표를 글로 적으면 인과 그래프를 그리고, 처치와 결과 사이의 경로, 최소 조정 집합, 도구변수, 자료로 검증할 수 있는 독립성, 방향을 바꿔도 구별되지 않는 화살표를 알려 준다. 자료가 없어도 쓸 수 있다."

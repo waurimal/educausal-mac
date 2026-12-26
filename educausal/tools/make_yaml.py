@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """분석 정의 → jamovi/*.a.yaml, *.r.yaml, *.u.yaml, 0000.yaml, NAMESPACE.  python tools/make_yaml.py"""
 import os, json
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = os.path.join(R, 'jamovi'); VER = '0.4.4'
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = os.path.join(R, 'jamovi'); VER = '0.4.5'
 q = lambda s: json.dumps(s, ensure_ascii=False)
 def wr(p, s): open(p, 'w', encoding='utf-8', newline='\n').write(s)
 # 옵션: (이름, 종류, 제목, 추가)  종류: var vars bool num int str list code

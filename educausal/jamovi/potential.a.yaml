@@ -2,7 +2,7 @@
 name: potential
 title: "잠재적 결과"
 menuGroup: EduCausal
-version: '0.4.4'
+version: '0.4.5'
 jas: '1.2'
 description:
     main: "두 잠재적 결과를 모두 아는 가상 자료에서 평균 처치효과(ATE·ATT·ATU)를 구하고, 단순 평균 차이를 효과와 편향으로 나눈다. 무작위 배정을 되풀이하면 평균 차이가 어떻게 달라지는지도 보여 준다."

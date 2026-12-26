@@ -2,7 +2,7 @@
 name: rct
 title: "무작위 실험"
 menuGroup: EduCausal
-version: '0.4.4'
+version: '0.4.5'
 jas: '1.2'
 description:
     main: "개인을 무작위로 배정한 실험을 분석한다. 사전 특성의 균형과 탈락을 점검하고, 평균 차이와 공변량을 조정한 효과를 강건 표준오차로 추정한다. 실제로 처치를 받았는지를 넣으면 배정의 효과(ITT)와 배정에 따른 사람의 효과(CACE)를 구한다."

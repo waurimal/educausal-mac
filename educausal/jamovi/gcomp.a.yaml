@@ -2,7 +2,7 @@
 name: gcomp
 title: "회귀 조정·g-계산"
 menuGroup: EduCausal
-version: '0.4.4'
+version: '0.4.5'
 jas: '1.2'
 description:
     main: "회귀식으로 모든 사람의 두 잠재적 결과를 예측하고 그 차이를 평균하여 ATE·ATT·ATU를 구한다(g-계산, 표준화). 회귀계수와 견주고, 두 집단이 겹치지 않아 외삽에 기대는 정도를 보여 준다."

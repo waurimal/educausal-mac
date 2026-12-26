@@ -20,7 +20,7 @@ sensClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class("sensC
         R$cplot$setState(list(e = r$est, se = r$se, df = df, pts = pts))
         bt <- if (!is.null(pts)) { d <- R$bound$asDF; paste0(" 재지 못한 혼입변수가 ", d$name[nrow(d)], "만큼 강하다면 추정값은 ", .f(d$est[nrow(d)]), "(95% CI [", .f(d$lo[nrow(d)]), ", ", .f(d$hi[nrow(d)]), "])이 된다.") } else ""
         .apa(self, c(list(list(tab = R$main, title = "처치효과와 강건성 값", note = "부분 R²와 RV는 % 단위이다.")), if (!is.null(pts)) list(list(tab = R$bound, title = "기준 변수로 가늠한 누락변수의 영향"))),
-            paste0(if (length(o$covs)) paste0(paste(o$covs, collapse = ", "), "을(를) 통제한 "), "처치효과의 추정값은 ", .f(r$est), "이었다(", .cit(r), "). 강건성 값은 ", .f(100 * rv, 1), "%로, 재지 못한 혼입변수가 처치와 결과의 남은 분산을 각각 이만큼 설명해야 추정값이 0이 된다. 신뢰구간이 0을 포함하게 되는 값은 ", .f(100 * rva, 1), "%였다.", bt))
+            paste0(if (length(o$covs)) paste0(paste(o$covs, collapse = ", "), "을(를) 통제한 "), "처치효과의 추정값은 ", .f(r$est), "이었다(", .cit(r), "). 강건성 값은 ", .f(100 * rv, 1), "%로, 처치와 결과의 남은 분산을 어느 쪽도 이만큼 설명하지 못하는 혼입변수로는 추정값을 0으로 만들 수 없다. 신뢰구간을 기준으로 한 값은 ", .f(100 * rva, 1), "%였다.", bt))
     },
     .cplot = function(image, ggtheme, theme, ...) {
         s <- image$state; if (is.null(s)) return(FALSE); m <- max(.3, if (!is.null(s$pts)) 1.25 * unlist(s$pts[, c("rd", "ry")]) , 1.3 * .sens_rv(s$e / s$se, s$df)); m <- min(m, .95); g <- expand.grid(rd = seq(0, m, length.out = 90), ry = seq(0, m, length.out = 90)); g$v <- .sens_adj(s$e, s$se, s$df, g$rd, g$ry)$est

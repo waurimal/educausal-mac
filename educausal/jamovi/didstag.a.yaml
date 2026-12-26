@@ -2,7 +2,7 @@
 name: didstag
 title: "시차 도입 이중차분"
 menuGroup: EduCausal
-version: '0.4.4'
+version: '0.4.5'
 jas: '1.2'
 description:
     main: "학교마다 정책을 도입한 시점이 다를 때 쓴다. 양방향 고정효과 회귀의 추정값과 음의 가중치를 보여 주고, 시작 시점이 같은 집단마다 시점별 효과(ATT(g,t))를 구해 평균한다."
