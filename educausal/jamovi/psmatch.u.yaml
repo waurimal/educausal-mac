@@ -28,6 +28,13 @@ children:
     - type: VariablesListBox
       name: covs
       isTarget: true
+  - type: TargetLayoutBox
+    label: "군집 (학교·학급, 선택)"
+    children:
+    - type: VariablesListBox
+      name: cluster
+      isTarget: true
+      maxItemCount: 1
 - type: LayoutBox
   margin: large
   children:
@@ -43,6 +50,12 @@ children:
     format: number
   - type: CheckBox
     name: replace
+  - type: ComboBox
+    name: psmodel
+    enable: (cluster)
+  - type: ComboBox
+    name: scope
+    enable: (cluster)
   - type: TextBox
     name: seed
     format: number

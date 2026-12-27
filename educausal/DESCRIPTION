@@ -1,7 +1,7 @@
 Package: educausal
 Type: Package
 Title: Causal Inference Tools for Educational Research in jamovi
-Version: 0.4.6
+Version: 0.4.7
 Author: Hyunseok Kwak
 Maintainer: Hyunseok Kwak <noreply@example.com>
 Description: Analyses used in the textbook "Causal Inference for

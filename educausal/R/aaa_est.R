@@ -7,7 +7,7 @@
     do.call(cbind, L)
 }
 # 첫 열이 관심 변수. kind: OLS, HC2, CR1, CR2(Satterthwaite 자유도)
-.rob <- function(y, X, cl = NULL, w = NULL, kind = "HC2") {
+.rob <- function(y, X, cl = NULL, w = NULL, kind = "HC2", cl2 = NULL) {
     n <- length(y); w0 <- if (is.null(w)) rep(1, n) else w; sw <- sqrt(w0)
     X1 <- cbind(X[, 1], 1, X[, -1, drop = FALSE]); Q <- qr(X1 * sw); keep <- sort(Q$pivot[seq_len(Q$rank)])
     if (!1 %in% keep || Q$rank < 2) stop("처치의 효과를 추정할 수 없습니다. 통제변수가 처치와 완전히 겹치는지 확인하세요.", call. = FALSE)
@@ -15,6 +15,10 @@
     if (kind == "OLS") v <- sum(e^2) / df * M[1, 1]
     if (kind == "HC2") v <- sum(a^2 * e^2 / pmax(1 - rowSums((Z %*% M) * Z), 1e-8))
     if (kind == "CR1") { s <- rowsum(a * e, as.character(cl)); G <- nrow(s); v <- sum(s^2) * G / (G - 1) * (n - 1) / (n - k); df <- G - 1 }
+    if (kind == "CR1" && !is.null(cl2)) { # 짝과 학교를 함께 고려한 이중 군집(V1 + V2 - V12)
+        h <- function(g) { s <- rowsum(a * e, g); G <- nrow(s); c(sum(s^2) * G / (G - 1) * (n - 1) / (n - k), G) }; v1 <- h(as.character(cl)); v2 <- h(as.character(cl2)); v12 <- h(paste(cl, cl2, sep = "|"))
+        v <- v1[1] + v2[1] - v12[1]; if (v <= 0) v <- max(v1[1], v2[1]); df <- min(v1[2], v2[2]) - 1
+    }
     if (kind == "CR2") {
         id <- split(seq_len(n), as.character(cl)); G <- length(id)
         A <- lapply(id, function(i) { Zi <- Z[i, , drop = FALSE]; E <- eigen(diag(length(i)) - Zi %*% M %*% t(Zi), symmetric = TRUE); r <- ifelse(E$values > 1e-8, 1 / sqrt(pmax(E$values, 1e-12)), 0); drop(E$vectors %*% (r * crossprod(E$vectors, a[i]))) })

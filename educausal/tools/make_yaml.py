@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """분석 정의 → jamovi/*.a.yaml, *.r.yaml, *.u.yaml, 0000.yaml, NAMESPACE.  python tools/make_yaml.py"""
 import os, json
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = os.path.join(R, 'jamovi'); VER = '0.4.6'
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = os.path.join(R, 'jamovi'); VER = '0.4.7'
 q = lambda s: json.dumps(s, ensure_ascii=False)
 def wr(p, s): open(p, 'w', encoding='utf-8', newline='\n').write(s)
 # 옵션: (이름, 종류, 제목, 추가)  종류: var vars bool num int str list code
@@ -89,16 +89,16 @@ A += [
   r=[H('msg'), T('eff', '평균 처치효과(g-계산)', tx('name', '추정 대상'), it('n', '인원'), *EST), T('po', '평균 잠재적 결과', tx('name', '조건'), *EST), T('cmp', '방법 비교', tx('name', '방법'), *EST),
      T('sup', '겹침 점검', tx('var', '변수'), tx('r1', '처치 집단의 범위'), tx('r0', '비교 집단의 범위'), num('o1', '처치 집단에서 벗어난 비율(%)'), num('o0', '비교 집단에서 벗어난 비율(%)'), num('smd', '표준화 평균차')),
      I('fplot', '첫 공변량에 따른 집단별 회귀선(점선 = 외삽)', 560, 360, '(plot)')]),
- dict(n='psmatch', t='성향점수 매칭', sub='조정', st='최근접 매칭, 캘리퍼, 균형 진단 (10장)',
-  d='성향점수나 마할라노비스 거리로 비슷한 사람끼리 짝지어 비교한다. 매칭 전후의 균형과 분포를 보여 주고, 짝을 고려한 강건 표준오차로 효과를 추정한다. MatchIt 패키지를 쓴다.',
-  o=[DEP, Z, COV, ('estimand', 'list', '추정 대상', [('ATT', 'ATT'), ('ATC', 'ATU')]), ('distance', 'list', '거리', [('ps', '성향점수(로짓)'), ('mahal', '마할라노비스 거리')]), ('ratio', 'int', '한 사람에 짝지을 인원', (1, 1, 10)), ('caliper', 'num', '캘리퍼(표준편차 단위, 0 = 쓰지 않음)', (0.2, 0, 5)),
-     ('replace', 'bool', '비교 대상을 다시 쓰기(복원)', False), ('seed', 'int', '난수 시드', (1234, 1, 999999)), ('love', 'bool', '균형 그림', True), ('dist', 'bool', '분포 그림', True)],
-  r=[H('msg'), T('nsize', '표본 크기', tx('g', '집단'), it('all', '전체'), it('used', '짝지음'), it('un', '빠짐'), num('ess', '유효 표본 크기')), BAL('매칭 전', '매칭 뒤'), I('lplot', '표준화 평균차', 560, 340, '(love)'), I('dplot', '성향점수의 분포', 560, 360, '(dist)'),
+ dict(n='psmatch', t='성향점수 매칭', sub='조정', st='최근접 매칭, 캘리퍼, 균형 진단, 다층 자료 (10장)',
+  d='성향점수나 마할라노비스 거리로 비슷한 사람끼리 짝지어 비교한다. 매칭 전후의 균형과 분포를 보여 주고, 짝을 고려한 강건 표준오차로 효과를 추정한다. 학생이 학교에 묶인 자료이면 군집을 넣어 성향점수, 짝을 찾는 범위, 표준오차에 반영한다. MatchIt 패키지를 쓴다.',
+  o=[DEP, Z, COV, ('cluster', 'varid', '군집 (학교·학급, 선택)', ''), ('estimand', 'list', '추정 대상', [('ATT', 'ATT'), ('ATC', 'ATU')]), ('distance', 'list', '거리', [('ps', '성향점수(로짓)'), ('mahal', '마할라노비스 거리')]), ('ratio', 'int', '한 사람에 짝지을 인원', (1, 1, 10)), ('caliper', 'num', '캘리퍼(표준편차 단위, 0 = 쓰지 않음)', (0.2, 0, 5)),
+     ('replace', 'bool', '비교 대상을 다시 쓰기(복원)', False), ('psmodel', 'list', '성향점수 모형의 군집', [('random', '임의절편(다층 로지스틱)'), ('fixed', '고정효과'), ('none', '넣지 않음')]), ('scope', 'list', '짝을 찾는 범위', [('all', '전체에서'), ('prefer', '같은 군집 먼저'), ('within', '같은 군집에서만')]), ('seed', 'int', '난수 시드', (1234, 1, 999999)), ('love', 'bool', '균형 그림', True), ('dist', 'bool', '분포 그림', True)],
+  r=[H('msg'), T('cltab', '군집 정보', tx('q', '내용'), tx('val', '값'), vis='(cluster)'), T('nsize', '표본 크기', tx('g', '집단'), it('all', '전체'), it('used', '짝지음'), it('un', '빠짐'), num('ess', '유효 표본 크기')), BAL('매칭 전', '매칭 뒤'), I('lplot', '표준화 평균차', 560, 340, '(love)'), I('dplot', '성향점수의 분포', 560, 360, '(dist)'),
      T('eff', '처치효과', tx('name', '분석'), *EST, num('t', 't'), pv())]),
- dict(n='psweight', t='가중·층화·이중강건', sub='조정', st='역확률 가중, 중첩 가중, 층화, AIPW (11장)',
-  d='성향점수로 가중치를 만들어 두 집단을 맞춘다. 가중치와 균형을 점검하고 층화, 역확률 가중, 회귀 조정, 이중강건 추정의 결과를 한 표에서 견준다.',
-  o=[DEP, Z, COV, ('estimand', 'list', '추정 대상', [('ATE', 'ATE'), ('ATT', 'ATT'), ('ATU', 'ATU'), ('ATO', 'ATO(중첩 가중)')]), ('trim', 'num', '가중치를 자를 백분위수(100 = 자르지 않음)', (100, 80, 100)), ('strata', 'int', '층의 수', (5, 2, 20))] + BOOT + [('love', 'bool', '균형 그림', True), ('dist', 'bool', '성향점수 분포', True)],
-  r=[H('msg'), T('wts', '가중치', tx('g', '집단'), it('n', '인원'), num('min', '최솟값'), num('med', '중앙값'), num('max', '최댓값'), num('ess', '유효 표본 크기')), BAL('가중 전', '가중 뒤'), I('lplot', '표준화 평균차', 560, 340, '(love)'), I('dplot', '성향점수의 분포', 560, 360, '(dist)'),
+ dict(n='psweight', t='가중·층화·이중강건', sub='조정', st='역확률 가중, 중첩 가중, 층화, AIPW, 다층 자료 (11장)',
+  d='성향점수로 가중치를 만들어 두 집단을 맞춘다. 가중치와 균형을 점검하고 층화, 역확률 가중, 회귀 조정, 이중강건 추정의 결과를 한 표에서 견준다. 학생이 학교에 묶인 자료이면 군집을 넣어 성향점수와 붓스트랩에 반영한다.',
+  o=[DEP, Z, COV, ('cluster', 'varid', '군집 (학교·학급, 선택)', ''), ('estimand', 'list', '추정 대상', [('ATE', 'ATE'), ('ATT', 'ATT'), ('ATU', 'ATU'), ('ATO', 'ATO(중첩 가중)')]), ('psmodel', 'list', '성향점수 모형의 군집', [('random', '임의절편(다층 로지스틱)'), ('fixed', '고정효과'), ('none', '넣지 않음')]), ('trim', 'num', '가중치를 자를 백분위수(100 = 자르지 않음)', (100, 80, 100)), ('strata', 'int', '층의 수', (5, 2, 20))] + BOOT + [('love', 'bool', '균형 그림', True), ('dist', 'bool', '성향점수 분포', True)],
+  r=[H('msg'), T('cltab', '군집 정보', tx('q', '내용'), tx('val', '값'), vis='(cluster)'), T('wts', '가중치', tx('g', '집단'), it('n', '인원'), num('min', '최솟값'), num('med', '중앙값'), num('max', '최댓값'), num('ess', '유효 표본 크기')), BAL('가중 전', '가중 뒤'), I('lplot', '표준화 평균차', 560, 340, '(love)'), I('dplot', '성향점수의 분포', 560, 360, '(dist)'),
      T('eff', '처치효과: 방법 비교', tx('name', '방법'), *EST), T('str', '층별 비교', it('s', '층'), tx('rng', '성향점수'), it('n1', '처치 인원'), it('n0', '비교 인원'), num('d', '평균 차이'))]),
  dict(n='sens', t='민감도 분석', sub='조정', st='강건성 값, 기준 변수, 등고선 그림, E-값 (12장)',
   d='재지 못한 혼입변수가 얼마나 강해야 결론이 뒤집히는지 구한다. 부분 R²와 강건성 값, 관찰한 변수를 기준으로 한 가늠, 등고선 그림, E-값을 보여 준다.',
@@ -185,7 +185,7 @@ def ui(a):
         s += '- type: LayoutBox\n  stretchFactor: 1\n  children:\n  - type: CustomControl\n    name: syntax\n    stretchFactor: 1\n    events:\n      creating: ./dageditor::editor_creating\n'
     s += '- type: LayoutBox\n  margin: large\n  children:\n'
     for n, k, t, _ in rest:
-        s += {'bool': f'  - type: CheckBox\n    name: {n}\n', 'list': f'  - type: ComboBox\n    name: {n}\n',
+        s += {'bool': f'  - type: CheckBox\n    name: {n}\n', 'list': f'  - type: ComboBox\n    name: {n}\n' + ('    enable: (cluster)\n' if n in ('psmodel', 'scope') else ''),
               'str': f'  - type: TextBox\n    name: {n}\n    format: string\n    width: ' + ('largest' if n in ('sets', 'tiers') else 'large') + '\n'}.get(k, f'  - type: TextBox\n    name: {n}\n    format: number\n')
     return s
 

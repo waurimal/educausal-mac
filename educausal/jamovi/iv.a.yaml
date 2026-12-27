@@ -2,7 +2,7 @@
 name: iv
 title: "도구변수"
 menuGroup: EduCausal
-version: '0.4.6'
+version: '0.4.7'
 jas: '1.2'
 description:
     main: "도구변수로 처치의 효과를 추정한다. 1단계와 F값, 축약형, 2단계 최소제곱, 약한 도구에 강건한 신뢰구간, 순응자의 비율과 특성을 보여 준다."

@@ -1,7 +1,7 @@
 ---
 title: 교육연구를 위한 인과추론 (EduCausal)
 name: educausal
-version: 0.4.6
+version: 0.4.7
 jms: '1.0'
 authors:
   - 곽현석
@@ -82,7 +82,7 @@ analyses:
     menuGroup: EduCausal
     menuSubgroup: 조정
     menuTitle: "성향점수 매칭"
-    description: "성향점수나 마할라노비스 거리로 비슷한 사람끼리 짝지어 비교한다. 매칭 전후의 균형과 분포를 보여 주고, 짝을 고려한 강건 표준오차로 효과를 추정한다. MatchIt 패키지를 쓴다."
+    description: "성향점수나 마할라노비스 거리로 비슷한 사람끼리 짝지어 비교한다. 매칭 전후의 균형과 분포를 보여 주고, 짝을 고려한 강건 표준오차로 효과를 추정한다. 학생이 학교에 묶인 자료이면 군집을 넣어 성향점수, 짝을 찾는 범위, 표준오차에 반영한다. MatchIt 패키지를 쓴다."
   - title: "가중·층화·이중강건"
     name: psweight
     ns: educausal
@@ -90,7 +90,7 @@ analyses:
     menuGroup: EduCausal
     menuSubgroup: 조정
     menuTitle: "가중·층화·이중강건"
-    description: "성향점수로 가중치를 만들어 두 집단을 맞춘다. 가중치와 균형을 점검하고 층화, 역확률 가중, 회귀 조정, 이중강건 추정의 결과를 한 표에서 견준다."
+    description: "성향점수로 가중치를 만들어 두 집단을 맞춘다. 가중치와 균형을 점검하고 층화, 역확률 가중, 회귀 조정, 이중강건 추정의 결과를 한 표에서 견준다. 학생이 학교에 묶인 자료이면 군집을 넣어 성향점수와 붓스트랩에 반영한다."
   - title: "민감도 분석"
     name: sens
     ns: educausal
@@ -209,6 +209,16 @@ datasets:
   - name: "10·11장 혁신학교와 학업성취도 (2,000명)"
     path: ch10_school.csv
     description: "가상 자료(실제 혁신학교의 효과가 아니다). EduCausal > 성향점수 매칭, 가중·층화·이중강건."
+    tags:
+      - "10장"
+  - name: "10·11장 방과후학교와 50개 학교 (다층 자료)"
+    path: ch10_afterschool.csv
+    description: "가상 자료. 학생이 학교에 묶여 있고 처치는 학생마다 다름. 재지 않은 학교의 분위기가 참여와 성취도를 함께 높임. 참 효과 +3. EduCausal > 성향점수 매칭, 가중·층화·이중강건(군집 = school)."
+    tags:
+      - "10장"
+  - name: "10장 혁신학교와 90개 학교 (학교 단위 처치)"
+    path: ch10_innoschool.csv
+    description: "가상 자료. 처치가 학교에 통째로 주어짐. 참 효과 +3. EduCausal > 성향점수 매칭(군집 = school)."
     tags:
       - "10장"
   - name: "12장 진로 캠프 (1,200명)"

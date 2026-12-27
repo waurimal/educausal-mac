@@ -8,12 +8,16 @@ vals <- function(r) { o <- NULL; for (it in r$items) if (inherits(it, "Table")) 
 near <- function(r, y, tol = .0005) any(abs(suppressWarnings(as.numeric(vals(r))) - y) < tol, na.rm = TRUE)
 K <- "ses -> reading\nses -> tutoring\nreading -> tutoring\ntutoring -> math\nreading -> math"
 P <- list(dep = "achieve", z = "innovation", covs = c("ses", "urban", "pretest", "interest"))
+M <- list(dep = "achieve", z = "afterschool", covs = c("ses", "pretest", "motivation"), cluster = "school")
 t1 <- function(e) isTRUE(tryCatch(e, error = function(e) { cat("ERR", conditionMessage(e), "\n"); FALSE }))
 ok <- c(
   dagdata = t1(near(run("dagdata", rd("ch06_known.csv"), vars = c("ses", "reading", "tutoring", "math"), code = K, treat = "tutoring", outcome = "math", path = TRUE, disc = TRUE), .335160)),
   rct = t1(near(run("rct", rd("ch07_trial.csv"), dep = "posttest", z = "assigned", covs = c("pretest", "female"), recv = "attended"), 3.577)),
   match = t1(near(do.call(run, c(list("psmatch", rd("ch10_school.csv")), P)), 3.606506)),
   weight = t1(near(do.call(run, c(list("psweight", rd("ch10_school.csv")), P, list(reps = 300))), 2.977291)),
+  mlmatch = t1(near(do.call(run, c(list("psmatch", rd("ch10_afterschool.csv")), M, list(scope = "within"))), 3.194617)),
+  mlschool = t1(near(run("psmatch", rd("ch10_innoschool.csv"), dep = "achieve", z = "innovation", covs = c("ses", "urban", "pretest"), cluster = "school"), 2.200317)),
+  mlweight = t1(near(do.call(run, c(list("psweight", rd("ch10_afterschool.csv")), M, list(psmodel = "fixed", reps = 100))), 2.910790)),
   sens = t1(near(run("sens", rd("ch12_camp.csv"), dep = "achieve", z = "camp", covs = c("pretest", "ses"), bench = c("ses", "pretest")), 3.509143)),
   did = t1(near(run("did", rd("ch13_start.csv"), dep = "sleep", z = "late", time = "year", cluster = "school", covs = "female", start = 2014), 15.11361)),
   iv = t1(near(run("iv", rd("ch15_scholarship.csv"), dep = "workhours", z = "received", inst = "lottery", covs = c("need", "female")), -4.046551)),

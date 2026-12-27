@@ -2,10 +2,10 @@
 name: psweight
 title: "가중·층화·이중강건"
 menuGroup: EduCausal
-version: '0.4.6'
+version: '0.4.7'
 jas: '1.2'
 description:
-    main: "성향점수로 가중치를 만들어 두 집단을 맞춘다. 가중치와 균형을 점검하고 층화, 역확률 가중, 회귀 조정, 이중강건 추정의 결과를 한 표에서 견준다."
+    main: "성향점수로 가중치를 만들어 두 집단을 맞춘다. 가중치와 균형을 점검하고 층화, 역확률 가중, 회귀 조정, 이중강건 추정의 결과를 한 표에서 견준다. 학생이 학교에 묶인 자료이면 군집을 넣어 성향점수와 붓스트랩에 반영한다."
 options:
     - name: data
       type: Data
@@ -27,6 +27,12 @@ options:
       suggested: [continuous, ordinal, nominal]
       permitted: [numeric, factor]
       default: null
+    - name: cluster
+      title: "군집 (학교·학급, 선택)"
+      type: Variable
+      suggested: [id, nominal, ordinal]
+      permitted: [factor, numeric, id]
+      default: null
     - name: estimand
       title: "추정 대상"
       type: List
@@ -40,6 +46,17 @@ options:
         - name: ATO
           title: "ATO(중첩 가중)"
       default: ATE
+    - name: psmodel
+      title: "성향점수 모형의 군집"
+      type: List
+      options:
+        - name: random
+          title: "임의절편(다층 로지스틱)"
+        - name: fixed
+          title: "고정효과"
+        - name: none
+          title: "넣지 않음"
+      default: random
     - name: trim
       title: "가중치를 자를 백분위수(100 = 자르지 않음)"
       type: Number

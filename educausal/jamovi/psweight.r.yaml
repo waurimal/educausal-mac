@@ -7,6 +7,18 @@ items:
       title: ""
       type: Html
       visible: false
+    - name: cltab
+      title: "군집 정보"
+      type: Table
+      visible: (cluster)
+      rows: 0
+      columns:
+        - name: q
+          title: "내용"
+          type: text
+        - name: val
+          title: "값"
+          type: text
     - name: wts
       title: "가중치"
       type: Table

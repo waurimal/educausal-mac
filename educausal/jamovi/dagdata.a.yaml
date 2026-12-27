@@ -2,7 +2,7 @@
 name: dagdata
 title: "DAG와 자료"
 menuGroup: EduCausal
-version: '0.4.6'
+version: '0.4.7'
 jas: '1.2'
 description:
     main: "인과 그래프가 자료와 맞는지 조건부 독립성으로 점검하고, 조정 집합마다 처치효과를 추정한다. 같은 그래프를 경로모형으로 추정하거나, PC 알고리즘으로 자료에서 그래프를 찾아 비교할 수 있다."

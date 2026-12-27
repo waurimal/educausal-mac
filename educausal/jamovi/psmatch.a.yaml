@@ -2,10 +2,10 @@
 name: psmatch
 title: "성향점수 매칭"
 menuGroup: EduCausal
-version: '0.4.6'
+version: '0.4.7'
 jas: '1.2'
 description:
-    main: "성향점수나 마할라노비스 거리로 비슷한 사람끼리 짝지어 비교한다. 매칭 전후의 균형과 분포를 보여 주고, 짝을 고려한 강건 표준오차로 효과를 추정한다. MatchIt 패키지를 쓴다."
+    main: "성향점수나 마할라노비스 거리로 비슷한 사람끼리 짝지어 비교한다. 매칭 전후의 균형과 분포를 보여 주고, 짝을 고려한 강건 표준오차로 효과를 추정한다. 학생이 학교에 묶인 자료이면 군집을 넣어 성향점수, 짝을 찾는 범위, 표준오차에 반영한다. MatchIt 패키지를 쓴다."
 options:
     - name: data
       type: Data
@@ -26,6 +26,12 @@ options:
       type: Variables
       suggested: [continuous, ordinal, nominal]
       permitted: [numeric, factor]
+      default: null
+    - name: cluster
+      title: "군집 (학교·학급, 선택)"
+      type: Variable
+      suggested: [id, nominal, ordinal]
+      permitted: [factor, numeric, id]
       default: null
     - name: estimand
       title: "추정 대상"
@@ -61,6 +67,28 @@ options:
       title: "비교 대상을 다시 쓰기(복원)"
       type: Bool
       default: false
+    - name: psmodel
+      title: "성향점수 모형의 군집"
+      type: List
+      options:
+        - name: random
+          title: "임의절편(다층 로지스틱)"
+        - name: fixed
+          title: "고정효과"
+        - name: none
+          title: "넣지 않음"
+      default: random
+    - name: scope
+      title: "짝을 찾는 범위"
+      type: List
+      options:
+        - name: all
+          title: "전체에서"
+        - name: prefer
+          title: "같은 군집 먼저"
+        - name: within
+          title: "같은 군집에서만"
+      default: all
     - name: seed
       title: "난수 시드"
       type: Integer
