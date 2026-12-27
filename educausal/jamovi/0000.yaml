@@ -1,12 +1,12 @@
 ---
 title: 교육연구를 위한 인과추론 (EduCausal)
 name: educausal
-version: 0.4.7
+version: 0.4.8
 jms: '1.0'
 authors:
   - 곽현석
 maintainer: 곽현석
-date: '2026-12-26'
+date: '2026-12-27'
 type: R
 minApp: 2.7.0
 description: "「교육연구를 위한 인과추론 with jamovi」의 실습용 모듈. 잠재적 결과, 인과 그래프(DAG), DAG와 자료의 대조, 통제변수 비교, 무작위·군집 실험, 검정력, 회귀 조정, 성향점수 매칭·가중, 민감도 분석, 이중차분, 합성통제, 도구변수, 회귀단절, 인과 매개분석, 이질적 효과."
@@ -98,7 +98,7 @@ analyses:
     menuGroup: EduCausal
     menuSubgroup: 조정
     menuTitle: "민감도 분석"
-    description: "재지 못한 혼입변수가 얼마나 강해야 결론이 뒤집히는지 구한다. 부분 R²와 강건성 값, 관찰한 변수를 기준으로 한 가늠, 등고선 그림, E-값을 보여 준다."
+    description: "재지 못한 혼재변수가 얼마나 강해야 결론이 뒤집히는지 구한다. 부분 R²와 강건성 값, 관찰한 변수를 기준으로 한 가늠, 등고선 그림, E-값을 보여 준다."
   - title: "이중차분"
     name: did
     ns: educausal
@@ -146,7 +146,7 @@ analyses:
     menuGroup: EduCausal
     menuSubgroup: 확장
     menuTitle: "인과 매개분석"
-    description: "처치의 효과 가운데 매개변수를 거치는 부분(간접효과)과 나머지(직접효과)를 잠재적 결과의 뜻으로 구한다. 처치와 매개변수의 상호작용을 넣을 수 있고, 매개변수와 결과 사이의 재지 못한 혼입에 대한 민감도를 보여 준다."
+    description: "처치의 효과 가운데 매개변수를 거치는 부분(간접효과)과 나머지(직접효과)를 잠재적 결과의 뜻으로 구한다. 처치와 매개변수의 상호작용을 넣을 수 있고, 매개변수와 결과 사이의 재지 못한 혼재에 대한 민감도를 보여 준다."
   - title: "이질적 효과"
     name: hte
     ns: educausal
@@ -168,12 +168,12 @@ datasets:
       - "2장"
   - name: "4장 앞문 기준 (800명)"
     path: ch04_frontdoor.csv
-    description: "가상 자료. program -> practice(1.2) -> score(2.5), 참 효과 +3.0. 혼입변수인 동기는 자료에 없다."
+    description: "가상 자료. program -> practice(1.2) -> score(2.5), 참 효과 +3.0. 혼재변수인 동기는 자료에 없다."
     tags:
       - "4장"
   - name: "5장 통제변수 고르기 (1,000명)"
     path: ch05_controls.csv
-    description: "가상 자료. 참 총효과 +5점. parent = 혼입, study = 매개, award = 충돌, pretest = 결과의 원인. EduCausal > 통제변수 비교."
+    description: "가상 자료. 참 총효과 +5점. parent = 혼재, study = 매개, award = 충돌, pretest = 결과의 원인. EduCausal > 통제변수 비교."
     tags:
       - "5장"
   - name: "5장 버클리 대학원 입학 (6개 학과 4,526명)"
@@ -223,7 +223,7 @@ datasets:
       - "10장"
   - name: "12장 진로 캠프 (1,200명)"
     path: ch12_camp.csv
-    description: "가상 자료. 참 효과 +2점. aspiration은 재지 못했다고 가정하는 혼입변수. EduCausal > 민감도 분석."
+    description: "가상 자료. 참 효과 +2점. aspiration은 재지 못했다고 가정하는 혼재변수. EduCausal > 민감도 분석."
     tags:
       - "12장"
   - name: "13장 등교 시각 정책 (학교 60곳, 2011~2016년)"

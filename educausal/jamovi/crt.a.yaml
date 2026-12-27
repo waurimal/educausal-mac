@@ -2,7 +2,7 @@
 name: crt
 title: "군집 실험"
 menuGroup: EduCausal
-version: '0.4.7'
+version: '0.4.8'
 jas: '1.2'
 description:
     main: "학급이나 학교를 통째로 배정한 실험을 분석한다. 급내상관과 설계 효과를 구하고, 군집을 무시한 분석, 군집 평균 분석, 군집 강건 표준오차(CR2), 다층모형의 결과를 견준다."

@@ -2,7 +2,7 @@
 name: adjcomp
 title: "통제변수 비교"
 menuGroup: EduCausal
-version: '0.4.7'
+version: '0.4.8'
 jas: '1.2'
 description:
     main: "통제하는 변수를 바꾸어 가며 회귀분석을 되풀이하여 처치의 계수가 어떻게 달라지는지 한 표와 그림으로 비교한다. 층을 나눈 비교도 할 수 있다."

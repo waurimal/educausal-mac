@@ -16,7 +16,7 @@ gcompClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class("gcom
         k <- 0; for (j in which(con)) { a <- range(X[z == 1, j]); b <- range(X[z == 0, j]); R$sup$addRow(k <- k + 1, list(var = colnames(X)[j], r1 = paste0(.f(a[1]), " ~ ", .f(a[2])), r0 = paste0(.f(b[1]), " ~ ", .f(b[2])), o1 = 100 * mean(X[z == 1, j] < b[1] | X[z == 1, j] > b[2]), o0 = 100 * mean(X[z == 0, j] < a[1] | X[z == 0, j] > a[2]), smd = .bal(X[, j, drop = FALSE], z)$smd)) }
         if (any(con)) { j <- which(con)[1]; R$fplot$setState(list(x = X[, j], y = y, z = z, L = L, nm = colnames(X)[j], quad = o$quad, bin = bin)) }
         .apa(self, list(list(tab = R$eff, title = paste0(o$z, "이(가) ", o$dep, "에 미치는 평균 효과(g-계산)"), note = paste0("신뢰구간은 붓스트랩 ", o$reps, "회로 구하였다."))),
-            paste0(paste(o$covs, collapse = ", "), "을(를) 통제변수로 ", if (o$inter) "처치 집단과 비교 집단에 회귀식을 따로" else "두 집단에 공통인 회귀식을", " 맞추고, 예측한 두 잠재적 결과의 차이를 평균하였다(g-계산). 평균 처치효과(ATE)는 ", .f(e[1]), "(", .cit(r), "), 처치 집단의 평균 효과(ATT)는 ", .f(e[2]), "이었다. 통제하기 전의 평균 차이는 ", .f(e[6]), "이었다. 이 추정값은 통제한 변수 말고는 혼입이 없다는 가정에 달려 있다."))
+            paste0(paste(o$covs, collapse = ", "), "을(를) 통제변수로 ", if (o$inter) "처치 집단과 비교 집단에 회귀식을 따로" else "두 집단에 공통인 회귀식을", " 맞추고, 예측한 두 잠재적 결과의 차이를 평균하였다(g-계산). 평균 처치효과(ATE)는 ", .f(e[1]), "(", .cit(r), "), 처치 집단의 평균 효과(ATT)는 ", .f(e[2]), "이었다. 통제하기 전의 평균 차이는 ", .f(e[6]), "이었다. 이 추정값은 통제한 변수 말고는 혼재가 없다는 가정에 달려 있다."))
     },
     .fplot = function(image, ggtheme, theme, ...) {
         s <- image$state; if (is.null(s)) return(FALSE); d <- data.frame(x = s$x, y = s$y, g = factor(s$L[s$z + 1], levels = s$L)); gr <- seq(min(d$x), max(d$x), length.out = 80); P <- NULL

@@ -71,12 +71,12 @@
     if (v %in% D(x) && v %in% D(y)) return("처치와 결과의 공통 결과(충돌변수 또는 그 후손): 편향을 만든다")
     if (v %in% D(x)) return("처치의 결과: 통제하지 않는 것이 원칙")
     if (v %in% D(y)) return("결과의 후손: 편향을 만든다")
-    # 처치를 거치지 않고도 결과에 이르는 조상이면 혼입변수
+    # 처치를 거치지 않고도 결과에 이르는 조상이면 혼재변수
     ax <- v %in% An(x); g2 <- g$edges[g$edges[, 1] != x & g$edges[, 2] != x, , drop = FALSE]
     r <- v; repeat { n <- unique(c(r, g2[g2[, 3] == "->" & g2[, 1] %in% r, 2])); if (length(n) == length(r)) break; r <- n }
     ay <- y %in% r
-    if (ax && ay) return("혼입변수(공통 원인)")
-    if (ax) return("처치에만 영향: 통제해도 혼입이 줄지 않는다")
+    if (ax && ay) return("혼재변수(공통 원인)")
+    if (ax) return("처치에만 영향: 통제해도 혼재가 줄지 않는다")
     if (ay) return("결과에만 영향: 추정이 정밀해진다")
     "그 밖의 변수(충돌변수일 수 있으므로 경로 표를 확인)"
 }

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """분석 정의 → jamovi/*.a.yaml, *.r.yaml, *.u.yaml, 0000.yaml, NAMESPACE.  python tools/make_yaml.py"""
 import os, json
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = os.path.join(R, 'jamovi'); VER = '0.4.7'
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = os.path.join(R, 'jamovi'); VER = '0.4.8'
 q = lambda s: json.dumps(s, ensure_ascii=False)
 def wr(p, s): open(p, 'w', encoding='utf-8', newline='\n').write(s)
 # 옵션: (이름, 종류, 제목, 추가)  종류: var vars bool num int str list code
@@ -101,11 +101,11 @@ A += [
   r=[H('msg'), T('cltab', '군집 정보', tx('q', '내용'), tx('val', '값'), vis='(cluster)'), T('wts', '가중치', tx('g', '집단'), it('n', '인원'), num('min', '최솟값'), num('med', '중앙값'), num('max', '최댓값'), num('ess', '유효 표본 크기')), BAL('가중 전', '가중 뒤'), I('lplot', '표준화 평균차', 560, 340, '(love)'), I('dplot', '성향점수의 분포', 560, 360, '(dist)'),
      T('eff', '처치효과: 방법 비교', tx('name', '방법'), *EST), T('str', '층별 비교', it('s', '층'), tx('rng', '성향점수'), it('n1', '처치 인원'), it('n0', '비교 인원'), num('d', '평균 차이'))]),
  dict(n='sens', t='민감도 분석', sub='조정', st='강건성 값, 기준 변수, 등고선 그림, E-값 (12장)',
-  d='재지 못한 혼입변수가 얼마나 강해야 결론이 뒤집히는지 구한다. 부분 R²와 강건성 값, 관찰한 변수를 기준으로 한 가늠, 등고선 그림, E-값을 보여 준다.',
+  d='재지 못한 혼재변수가 얼마나 강해야 결론이 뒤집히는지 구한다. 부분 R²와 강건성 값, 관찰한 변수를 기준으로 한 가늠, 등고선 그림, E-값을 보여 준다.',
   o=[DEP, Z, COV, ('bench', 'vars', '기준으로 삼을 공변량', ''), ('kmax', 'int', '기준 변수의 몇 배까지', (3, 1, 10)), ('ev', 'bool', 'E-값', True), ('plot', 'bool', '등고선 그림', True)],
   r=[H('msg'), T('main', '처치효과와 강건성 값', tx('name', '처치'), *EST, num('t', 't'), it('df', '자유도'), num('r2', '부분 R²(%)'), num('rv', 'RV(%)'), num('rva', 'RV, α = .05(%)')),
-     T('bound', '기준 변수로 가늠하기', tx('name', '혼입변수의 세기'), num('rd', '처치 부분 R²(%)'), num('ry', '결과 부분 R²(%)'), num('est', '추정값'), num('lo', '하한'), num('hi', '상한'), vis='(bench)'),
-     T('eval', 'E-값', tx('name', '대상'), num('d', '효과크기 d'), num('e', 'E-값'), vis='(ev)'), I('cplot', '혼입변수의 세기에 따른 추정값', 560, 420, '(plot)')]),
+     T('bound', '기준 변수로 가늠하기', tx('name', '혼재변수의 세기'), num('rd', '처치 부분 R²(%)'), num('ry', '결과 부분 R²(%)'), num('est', '추정값'), num('lo', '하한'), num('hi', '상한'), vis='(bench)'),
+     T('eval', 'E-값', tx('name', '대상'), num('d', '효과크기 d'), num('e', 'E-값'), vis='(ev)'), I('cplot', '혼재변수의 세기에 따른 추정값', 560, 420, '(plot)')]),
  dict(n='did', t='이중차분', sub='준실험', st='두 집단의 변화 비교, 사전 추세, 시점별 효과 (13장)',
   d='정책을 받은 집단과 받지 않은 집단의 변화를 견준다. 2×2 이중차분, 시점·개체 고정효과, 군집 강건 표준오차, 사전 추세 점검과 위약 검정을 보여 준다. 자료는 한 행이 한 사람(또는 학교)·한 시점인 긴 형식이다.',
   o=[DEP, ('z', 'varz', '정책 집단 (0·1)', ''), ('time', 'var', '시점', ''), ('id', 'varid', '개체 (되풀이 측정일 때만)', ''), ('cluster', 'varid', '군집 (학교 등)', ''), COV, ('start', 'num', '정책이 시작된 시점', (0, -1000000, 1000000)), ('plot', 'bool', '집단별 추이 그림', True), ('evp', 'bool', '시점별 추정값 그림', True)],
@@ -131,7 +131,7 @@ A += [
   r=[H('msg'), T('eff', '기준점에서의 효과', tx('name', '내용'), *EST, pv()), T('bwt', '대역폭과 인원', num('h', '대역폭'), num('b', '편향 추정 대역폭'), it('nl', '기준점 미만 인원'), it('nr', '기준점 이상 인원'), it('N', '전체 인원')), T('bws', '대역폭 민감도(강건 신뢰구간)', tx('name', '대역폭'), num('h', 'h'), it('n', '인원'), num('est', '추정값'), num('lo', '하한'), num('hi', '상한'), pv(), vis='(sens)'),
      T('dent', '밀도 검정', num('hl', '왼쪽 대역폭'), num('hr', '오른쪽 대역폭'), it('nl', '왼쪽 인원'), it('nr', '오른쪽 인원'), num('t', '통계량'), pv(), vis='(dens)'), T('cont', '공변량의 연속성', tx('name', '변수'), num('est', '기준점에서의 차이'), num('lo', '하한'), num('hi', '상한'), pv(), vis='(covs)'), T('fk', '가짜 기준점', tx('name', '기준점'), num('est', '추정값'), num('lo', '하한'), num('hi', '상한'), pv(), vis='(fake)'), I('rplot', '기준점 앞뒤의 결과(회색 = 대역폭)', 560, 380, '(plot)'), I('hplot', '배정변수의 분포', 560, 280, '(hist)')]),
  dict(n='cmed', t='인과 매개분석', sub='확장', st='자연 직접·간접효과, 통제된 직접효과, 민감도 (17장)',
-  d='처치의 효과 가운데 매개변수를 거치는 부분(간접효과)과 나머지(직접효과)를 잠재적 결과의 뜻으로 구한다. 처치와 매개변수의 상호작용을 넣을 수 있고, 매개변수와 결과 사이의 재지 못한 혼입에 대한 민감도를 보여 준다.',
+  d='처치의 효과 가운데 매개변수를 거치는 부분(간접효과)과 나머지(직접효과)를 잠재적 결과의 뜻으로 구한다. 처치와 매개변수의 상호작용을 넣을 수 있고, 매개변수와 결과 사이의 재지 못한 혼재에 대한 민감도를 보여 준다.',
   o=[DEP, Z, ('med', 'var', '매개변수', ''), COV, ('inter', 'bool', '처치 × 매개변수 상호작용', True)] + BOOT + [('sens', 'bool', '민감도 분석', True), ('plot', 'bool', '효과 그림', True)],
   r=[H('msg'), T('eff', '매개효과', tx('name', '효과'), *EST), T('coefs', '경로의 회귀계수', tx('name', '경로'), *EST, pv()), T('cmp', '간접효과를 구하는 방법 비교', tx('name', '방법'), *EST), T('cde', '통제된 직접효과', tx('name', '매개변수를 고정한 값'), *EST),
      T('sens', '간접효과의 민감도', num('rho', 'ρ'), num('est', '간접효과'), num('lo', '하한'), num('hi', '상한'), vis='(sens)'), I('dplot', '효과의 분해', 560, 240, '(plot)'), I('splot', '간접효과의 민감도', 560, 340, '(sens)')]),
@@ -193,7 +193,7 @@ for a in A:
     wr(f"{J}/{a['n']}.a.yaml", f"---\nname: {a['n']}\ntitle: {q(a['t'])}\nmenuGroup: EduCausal\nversion: '{VER}'\njas: '1.2'\ndescription:\n    main: {q(a['d'])}\noptions:\n    - name: data\n      type: Data\n" + ''.join(map(opt, a['o'])) + '...\n')
     wr(f"{J}/{a['n']}.r.yaml", f"---\nname: {a['n']}\ntitle: {q(a['t'])}\njrs: '1.1'\nitems:\n" + ''.join(map(res, a['r'])) + '...\n')
     wr(f"{J}/{a['n']}.u.yaml", ui(a))
-s = f"---\ntitle: 교육연구를 위한 인과추론 (EduCausal)\nname: educausal\nversion: {VER}\njms: '1.0'\nauthors:\n  - 곽현석\nmaintainer: 곽현석\ndate: '2026-12-26'\ntype: R\nminApp: 2.7.0\ndescription: {q('「교육연구를 위한 인과추론 with jamovi」의 실습용 모듈. 잠재적 결과, 인과 그래프(DAG), DAG와 자료의 대조, 통제변수 비교, 무작위·군집 실험, 검정력, 회귀 조정, 성향점수 매칭·가중, 민감도 분석, 이중차분, 합성통제, 도구변수, 회귀단절, 인과 매개분석, 이질적 효과.')}\nanalyses:\n"
+s = f"---\ntitle: 교육연구를 위한 인과추론 (EduCausal)\nname: educausal\nversion: {VER}\njms: '1.0'\nauthors:\n  - 곽현석\nmaintainer: 곽현석\ndate: '2026-12-27'\ntype: R\nminApp: 2.7.0\ndescription: {q('「교육연구를 위한 인과추론 with jamovi」의 실습용 모듈. 잠재적 결과, 인과 그래프(DAG), DAG와 자료의 대조, 통제변수 비교, 무작위·군집 실험, 검정력, 회귀 조정, 성향점수 매칭·가중, 민감도 분석, 이중차분, 합성통제, 도구변수, 회귀단절, 인과 매개분석, 이질적 효과.')}\nanalyses:\n"
 for a in A:
     s += f"  - title: {q(a['t'])}\n    name: {a['n']}\n    ns: educausal\n    category: analyses\n    menuGroup: EduCausal\n    menuSubgroup: {a['sub']}\n    menuTitle: {q(a['t'])}\n    description: {q(a['d'])}\n"
 s += 'datasets:\n' + ''.join(f"  - name: {q(d['name'])}\n    path: {d['path']}\n    description: {q(d['desc'])}\n    tags:\n      - {q(d['tag'])}\n" for d in DATA) + '...\n'

@@ -51,7 +51,7 @@ items:
       rows: 0
       columns:
         - name: name
-          title: "혼입변수의 세기"
+          title: "혼재변수의 세기"
           type: text
         - name: rd
           title: "처치 부분 R²(%)"
@@ -86,7 +86,7 @@ items:
           title: "E-값"
           type: number
     - name: cplot
-      title: "혼입변수의 세기에 따른 추정값"
+      title: "혼재변수의 세기에 따른 추정값"
       type: Image
       visible: (plot)
       width: 560

@@ -2,7 +2,7 @@
 name: psweight
 title: "가중·층화·이중강건"
 menuGroup: EduCausal
-version: '0.4.7'
+version: '0.4.8'
 jas: '1.2'
 description:
     main: "성향점수로 가중치를 만들어 두 집단을 맞춘다. 가중치와 균형을 점검하고 층화, 역확률 가중, 회귀 조정, 이중강건 추정의 결과를 한 표에서 견준다. 학생이 학교에 묶인 자료이면 군집을 넣어 성향점수와 붓스트랩에 반영한다."
