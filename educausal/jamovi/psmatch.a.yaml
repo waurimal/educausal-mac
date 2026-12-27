@@ -2,7 +2,7 @@
 name: psmatch
 title: "성향점수 매칭"
 menuGroup: EduCausal
-version: '0.4.5'
+version: '0.4.6'
 jas: '1.2'
 description:
     main: "성향점수나 마할라노비스 거리로 비슷한 사람끼리 짝지어 비교한다. 매칭 전후의 균형과 분포를 보여 주고, 짝을 고려한 강건 표준오차로 효과를 추정한다. MatchIt 패키지를 쓴다."

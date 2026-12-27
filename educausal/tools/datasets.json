@@ -7,7 +7,7 @@
 {"name": "6장 참 구조를 아는 자료 (1,500명)", "path": "ch06_known.csv", "desc": "가상 자료. ses -> reading, ses -> tutoring, reading -> tutoring, tutoring -> math, reading -> math. EduCausal > DAG와 자료.", "tag": "6장"},
 {"name": "6장 대학까지의 거리와 교육 연수 (미국 고교생 4,739명)", "path": "ch06_college.csv", "desc": "실제 자료. R 패키지 AER(GPL-2 | GPL-3)의 CollegeDistance에서 변수 이름을 바꾸고 배경 지수를 만든 것.", "tag": "6장"},
 {"name": "7장 1:1 튜터링 실험 (400명)", "path": "ch07_trial.csv", "desc": "가상 자료. assigned = 무작위 배정, attended = 실제 참여(참여의 참 효과 +4점). EduCausal > 무작위 실험.", "tag": "7장"},
-{"name": "8장 학교 40개 실험", "path": "ch08_schools.csv", "desc": "가상 자료. 학교 단위로 배정, 참 효과 +3점. EduCausal > 집락 실험.", "tag": "8장"},
+{"name": "8장 학교 40개 실험", "path": "ch08_schools.csv", "desc": "가상 자료. 학교 단위로 배정, 참 효과 +3점. EduCausal > 군집 실험.", "tag": "8장"},
 {"name": "9장 소집단 지도 (900명)", "path": "ch09_tutoring.csv", "desc": "가상 자료. 효과가 사전 점수에 따라 다르고 관계가 굽어 있다. EduCausal > 회귀 조정·g-계산.", "tag": "9장"},
 {"name": "10·11장 혁신학교와 학업성취도 (2,000명)", "path": "ch10_school.csv", "desc": "가상 자료(실제 혁신학교의 효과가 아니다). EduCausal > 성향점수 매칭, 가중·층화·이중강건.", "tag": "10장"},
 {"name": "12장 진로 캠프 (1,200명)", "path": "ch12_camp.csv", "desc": "가상 자료. 참 효과 +2점. aspiration은 재지 못했다고 가정하는 혼입변수. EduCausal > 민감도 분석.", "tag": "12장"},

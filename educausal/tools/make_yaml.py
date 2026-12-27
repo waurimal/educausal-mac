@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """분석 정의 → jamovi/*.a.yaml, *.r.yaml, *.u.yaml, 0000.yaml, NAMESPACE.  python tools/make_yaml.py"""
 import os, json
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = os.path.join(R, 'jamovi'); VER = '0.4.5'
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); J = os.path.join(R, 'jamovi'); VER = '0.4.6'
 q = lambda s: json.dumps(s, ensure_ascii=False)
 def wr(p, s): open(p, 'w', encoding='utf-8', newline='\n').write(s)
 # 옵션: (이름, 종류, 제목, 추가)  종류: var vars bool num int str list code
@@ -71,17 +71,17 @@ A += [
      T('eff', '처치효과', tx('model', '모형'), *EST, num('t', 't'), num('df', '자유도'), pv()),
      T('es', '효과크기', tx('name', '효과크기'), num('est', '추정값'), num('lo', '하한'), num('hi', '상한')),
      T('comp', '불이행', tx('name', '내용'), *EST, vis='(recv)'), I('eplot', '집단별 결과와 평균의 95% 신뢰구간', 480, 340, '(plot)')]),
- dict(n='crt', t='집락 실험', sub='실험', st='ICC, 설계 효과, 다층모형, 집락 강건 표준오차 (8장)',
-  d='학급이나 학교를 통째로 배정한 실험을 분석한다. 급내상관과 설계 효과를 구하고, 집락을 무시한 분석, 집락 평균 분석, 집락 강건 표준오차(CR2), 다층모형의 결과를 견준다.',
-  o=[DEP, ('z', 'varz', '집락 단위의 배정', ''), ('cluster', 'varn', '집락(학급·학교)', ''), COV, ('block', 'varn', '층·짝 (선택)', ''), ('plot', 'bool', '그림', True)],
-  r=[H('msg'), T('desc', '집단별 요약', tx('g', '집단'), it('j', '집락'), it('n', '학생'), num('m', '평균'), num('sd', '표준편차')), T('iccT', '집락의 영향', tx('q', '내용'), num('val', '값')),
+ dict(n='crt', t='군집 실험', sub='실험', st='ICC, 설계 효과, 다층모형, 군집 강건 표준오차 (8장)',
+  d='학급이나 학교를 통째로 배정한 실험을 분석한다. 급내상관과 설계 효과를 구하고, 군집을 무시한 분석, 군집 평균 분석, 군집 강건 표준오차(CR2), 다층모형의 결과를 견준다.',
+  o=[DEP, ('z', 'varz', '군집 단위의 배정', ''), ('cluster', 'varn', '군집(학급·학교)', ''), COV, ('block', 'varn', '층·짝 (선택)', ''), ('plot', 'bool', '그림', True)],
+  r=[H('msg'), T('desc', '집단별 요약', tx('g', '집단'), it('j', '군집'), it('n', '학생'), num('m', '평균'), num('sd', '표준편차')), T('iccT', '군집의 영향', tx('q', '내용'), num('val', '값')),
      T('eff', '처치효과', tx('model', '분석 방법'), *EST, num('t', 't'), num('df', '자유도'), pv()), T('es', '효과크기', tx('name', '효과크기'), num('est', '추정값'), num('lo', '하한'), num('hi', '상한')),
-     I('cplot', '집락 평균의 분포', 480, 340, '(plot)')]),
- dict(n='samplesize', t='검정력과 표본 크기', sub='실험', st='개인 배정과 집락 배정 (7·8장)',
-  d='개인이나 집락을 무작위로 배정하는 실험에 필요한 표본 크기, 검정력, 검출할 수 있는 가장 작은 효과크기를 구한다. 자료가 필요 없다.',
-  o=[('design', 'list', '배정 단위', [('ind', '개인'), ('cluster', '집락')]), ('solve', 'list', '구할 것', [('n', '표본 크기'), ('power', '검정력'), ('mdes', '검출 가능한 효과크기')]),
-     ('delta', 'num', '효과크기(표준편차 단위)', (0.3, 0.01, 5)), ('n', 'int', '전체 인원 또는 집락 수', (200, 4, 1000000)), ('power', 'num', '목표 검정력', (0.8, 0.1, 0.99)), ('alpha', 'num', '유의수준', (0.05, 0.001, 0.2)), ('ptreat', 'num', '처치 집단의 비율(%)', (50, 5, 95)),
-     ('r2w', 'num', '공변량의 R² (개인 수준)', (0, 0, 0.95)), ('m', 'int', '집락 크기', (25, 1, 5000)), ('icc', 'num', '급내상관(ICC)', (0.15, 0, 0.9)), ('r2b', 'num', '공변량의 R² (집락 수준)', (0, 0, 0.95)), ('plot', 'bool', '그림', True)],
+     I('cplot', '군집 평균의 분포', 480, 340, '(plot)')]),
+ dict(n='samplesize', t='검정력과 표본 크기', sub='실험', st='개인 배정과 군집 배정 (7·8장)',
+  d='개인이나 군집을 무작위로 배정하는 실험에 필요한 표본 크기, 검정력, 검출할 수 있는 가장 작은 효과크기를 구한다. 자료가 필요 없다.',
+  o=[('design', 'list', '배정 단위', [('ind', '개인'), ('cluster', '군집')]), ('solve', 'list', '구할 것', [('n', '표본 크기'), ('power', '검정력'), ('mdes', '검출 가능한 효과크기')]),
+     ('delta', 'num', '효과크기(표준편차 단위)', (0.3, 0.01, 5)), ('n', 'int', '전체 인원 또는 군집 수', (200, 4, 1000000)), ('power', 'num', '목표 검정력', (0.8, 0.1, 0.99)), ('alpha', 'num', '유의수준', (0.05, 0.001, 0.2)), ('ptreat', 'num', '처치 집단의 비율(%)', (50, 5, 95)),
+     ('r2w', 'num', '공변량의 R² (개인 수준)', (0, 0, 0.95)), ('m', 'int', '군집 크기', (25, 1, 5000)), ('icc', 'num', '급내상관(ICC)', (0.15, 0, 0.9)), ('r2b', 'num', '공변량의 R² (군집 수준)', (0, 0, 0.95)), ('plot', 'bool', '그림', True)],
   r=[T('tab', '결과', tx('q', '내용'), num('val', '값')), T('grid', '효과크기에 따라 필요한 표본', num('d', '효과크기'), it('n', '필요한 단위 수'), it('tot', '학생 수')), I('pplot', '검정력 곡선', 520, 340, '(plot)')]),
  dict(n='gcomp', t='회귀 조정·g-계산', sub='조정', st='ATE·ATT·ATU, 함수 형태와 외삽 점검 (9장)',
   d='회귀식으로 모든 사람의 두 잠재적 결과를 예측하고 그 차이를 평균하여 ATE·ATT·ATU를 구한다(g-계산, 표준화). 회귀계수와 견주고, 두 집단이 겹치지 않아 외삽에 기대는 정도를 보여 준다.',
@@ -107,8 +107,8 @@ A += [
      T('bound', '기준 변수로 가늠하기', tx('name', '혼입변수의 세기'), num('rd', '처치 부분 R²(%)'), num('ry', '결과 부분 R²(%)'), num('est', '추정값'), num('lo', '하한'), num('hi', '상한'), vis='(bench)'),
      T('eval', 'E-값', tx('name', '대상'), num('d', '효과크기 d'), num('e', 'E-값'), vis='(ev)'), I('cplot', '혼입변수의 세기에 따른 추정값', 560, 420, '(plot)')]),
  dict(n='did', t='이중차분', sub='준실험', st='두 집단의 변화 비교, 사전 추세, 시점별 효과 (13장)',
-  d='정책을 받은 집단과 받지 않은 집단의 변화를 견준다. 2×2 이중차분, 시점·개체 고정효과, 집락 강건 표준오차, 사전 추세 점검과 위약 검정을 보여 준다. 자료는 한 행이 한 사람(또는 학교)·한 시점인 긴 형식이다.',
-  o=[DEP, ('z', 'varz', '정책 집단 (0·1)', ''), ('time', 'var', '시점', ''), ('id', 'varid', '개체 (되풀이 측정일 때만)', ''), ('cluster', 'varid', '집락 (학교 등)', ''), COV, ('start', 'num', '정책이 시작된 시점', (0, -1000000, 1000000)), ('plot', 'bool', '집단별 추이 그림', True), ('evp', 'bool', '시점별 추정값 그림', True)],
+  d='정책을 받은 집단과 받지 않은 집단의 변화를 견준다. 2×2 이중차분, 시점·개체 고정효과, 군집 강건 표준오차, 사전 추세 점검과 위약 검정을 보여 준다. 자료는 한 행이 한 사람(또는 학교)·한 시점인 긴 형식이다.',
+  o=[DEP, ('z', 'varz', '정책 집단 (0·1)', ''), ('time', 'var', '시점', ''), ('id', 'varid', '개체 (되풀이 측정일 때만)', ''), ('cluster', 'varid', '군집 (학교 등)', ''), COV, ('start', 'num', '정책이 시작된 시점', (0, -1000000, 1000000)), ('plot', 'bool', '집단별 추이 그림', True), ('evp', 'bool', '시점별 추정값 그림', True)],
   r=[H('msg'), T('means', '집단과 시기에 따른 평균', tx('g', '집단'), it('n', 'n'), num('pre', '정책 전'), num('post', '정책 뒤'), num('d', '변화')), T('eff', '이중차분 추정값', tx('name', '모형'), *EST, num('t', 't'), num('df', '자유도'), pv()),
      T('ev', '시점별 추정값(기준 = 정책 직전 시점)', tx('t', '시점'), tx('ph', '구분'), *EST), I('tplot', '집단별 추이(점선 = 정책이 없었을 때의 예상)', 560, 380, '(plot)'), I('eplot', '시점별 추정값', 560, 360, '(evp)')]),
  dict(n='didstag', t='시차 도입 이중차분', sub='준실험', st='도입 시점이 다를 때의 집단-시점 효과 (14장)',
@@ -123,7 +123,7 @@ A += [
      T('pla', '위약 검정', tx('id', '지역'), num('e', '정책 뒤 평균 차이'), num('r0', '정책 전 RMSPE'), num('ratio', '비'), vis='(placebo)'), T('loot', '한 곳씩 빼 보기', tx('id', '뺀 곳'), num('e', '효과'), vis='(loo)'), I('splot', '실제 값과 합성통제', 560, 380, '(plot)'), I('gplot', '차이와 위약 차이', 560, 360, '(plot && placebo)')]),
  dict(n='iv', t='도구변수', sub='준실험', st='1단계, 2단계 최소제곱, 순응자, 약한 도구 (15장)',
   d='도구변수로 처치의 효과를 추정한다. 1단계와 F값, 축약형, 2단계 최소제곱, 약한 도구에 강건한 신뢰구간, 순응자의 비율과 특성을 보여 준다.',
-  o=[DEP, ('z', 'var', '처치 변수(내생변수)', ''), ('inst', 'vars', '도구변수', ''), COV, ('cluster', 'varid', '집락 (학교 등)', ''), ('ctype', 'bool', '순응자의 비율과 특성', True), ('plot', 'bool', '그림', True)],
+  o=[DEP, ('z', 'var', '처치 변수(내생변수)', ''), ('inst', 'vars', '도구변수', ''), COV, ('cluster', 'varid', '군집 (학교 등)', ''), ('ctype', 'bool', '순응자의 비율과 특성', True), ('plot', 'bool', '그림', True)],
   r=[H('msg'), T('fs', '1단계: 도구변수가 처치를 바꾼 정도', tx('name', '도구변수'), *EST, num('t', 't'), pv()), T('eff', '처치효과', tx('name', '방법'), *EST, num('t', 't'), pv()), T('test', '검정', tx('name', '검정'), tx('s', '통계량'), pv()), T('typ', '도구에 대한 반응 유형', tx('name', '유형'), num('v', '비율(%)'), vis='(ctype)'), T('chr', '순응자의 특성', tx('var', '변수'), num('a', '전체 평균'), num('c', '순응자 평균'), vis='(ctype)'), I('cplot', '회귀분석과 도구변수 추정값', 520, 240, '(plot)')]),
  dict(n='rdd', t='회귀단절', sub='준실험', st='기준점에서의 효과, 대역폭, 조작 검정, 퍼지 설계 (16장)',
   d='점수가 기준점을 넘는지에 따라 처치가 정해질 때 기준점에서의 효과를 구한다. 자료로 고른 대역폭과 강건 신뢰구간(rdrobust), 대역폭 민감도, 밀도 검정(rddensity), 공변량의 연속성, 가짜 기준점을 보여 준다.',
@@ -193,7 +193,7 @@ for a in A:
     wr(f"{J}/{a['n']}.a.yaml", f"---\nname: {a['n']}\ntitle: {q(a['t'])}\nmenuGroup: EduCausal\nversion: '{VER}'\njas: '1.2'\ndescription:\n    main: {q(a['d'])}\noptions:\n    - name: data\n      type: Data\n" + ''.join(map(opt, a['o'])) + '...\n')
     wr(f"{J}/{a['n']}.r.yaml", f"---\nname: {a['n']}\ntitle: {q(a['t'])}\njrs: '1.1'\nitems:\n" + ''.join(map(res, a['r'])) + '...\n')
     wr(f"{J}/{a['n']}.u.yaml", ui(a))
-s = f"---\ntitle: 교육연구를 위한 인과추론 (EduCausal)\nname: educausal\nversion: {VER}\njms: '1.0'\nauthors:\n  - 곽현석\nmaintainer: 곽현석\ndate: '2026-12-26'\ntype: R\nminApp: 2.7.0\ndescription: {q('「교육연구를 위한 인과추론 with jamovi」의 실습용 모듈. 잠재적 결과, 인과 그래프(DAG), DAG와 자료의 대조, 통제변수 비교, 무작위·집락 실험, 검정력, 회귀 조정, 성향점수 매칭·가중, 민감도 분석, 이중차분, 합성통제, 도구변수, 회귀단절, 인과 매개분석, 이질적 효과.')}\nanalyses:\n"
+s = f"---\ntitle: 교육연구를 위한 인과추론 (EduCausal)\nname: educausal\nversion: {VER}\njms: '1.0'\nauthors:\n  - 곽현석\nmaintainer: 곽현석\ndate: '2026-12-26'\ntype: R\nminApp: 2.7.0\ndescription: {q('「교육연구를 위한 인과추론 with jamovi」의 실습용 모듈. 잠재적 결과, 인과 그래프(DAG), DAG와 자료의 대조, 통제변수 비교, 무작위·군집 실험, 검정력, 회귀 조정, 성향점수 매칭·가중, 민감도 분석, 이중차분, 합성통제, 도구변수, 회귀단절, 인과 매개분석, 이질적 효과.')}\nanalyses:\n"
 for a in A:
     s += f"  - title: {q(a['t'])}\n    name: {a['n']}\n    ns: educausal\n    category: analyses\n    menuGroup: EduCausal\n    menuSubgroup: {a['sub']}\n    menuTitle: {q(a['t'])}\n    description: {q(a['d'])}\n"
 s += 'datasets:\n' + ''.join(f"  - name: {q(d['name'])}\n    path: {d['path']}\n    description: {q(d['desc'])}\n    tags:\n      - {q(d['tag'])}\n" for d in DATA) + '...\n'

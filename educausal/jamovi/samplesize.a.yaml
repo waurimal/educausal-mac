@@ -2,10 +2,10 @@
 name: samplesize
 title: "검정력과 표본 크기"
 menuGroup: EduCausal
-version: '0.4.5'
+version: '0.4.6'
 jas: '1.2'
 description:
-    main: "개인이나 집락을 무작위로 배정하는 실험에 필요한 표본 크기, 검정력, 검출할 수 있는 가장 작은 효과크기를 구한다. 자료가 필요 없다."
+    main: "개인이나 군집을 무작위로 배정하는 실험에 필요한 표본 크기, 검정력, 검출할 수 있는 가장 작은 효과크기를 구한다. 자료가 필요 없다."
 options:
     - name: data
       type: Data
@@ -16,7 +16,7 @@ options:
         - name: ind
           title: "개인"
         - name: cluster
-          title: "집락"
+          title: "군집"
       default: ind
     - name: solve
       title: "구할 것"
@@ -36,7 +36,7 @@ options:
       min: 0.01
       max: 5
     - name: n
-      title: "전체 인원 또는 집락 수"
+      title: "전체 인원 또는 군집 수"
       type: Integer
       default: 200
       min: 4
@@ -66,7 +66,7 @@ options:
       min: 0
       max: 0.95
     - name: m
-      title: "집락 크기"
+      title: "군집 크기"
       type: Integer
       default: 25
       min: 1
@@ -78,7 +78,7 @@ options:
       min: 0
       max: 0.9
     - name: r2b
-      title: "공변량의 R² (집락 수준)"
+      title: "공변량의 R² (군집 수준)"
       type: Number
       default: 0
       min: 0

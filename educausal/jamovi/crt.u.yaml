@@ -1,4 +1,4 @@
-title: "집락 실험"
+title: "군집 실험"
 name: crt
 jus: '3.0'
 stage: 0
@@ -16,14 +16,14 @@ children:
       isTarget: true
       maxItemCount: 1
   - type: TargetLayoutBox
-    label: "집락 단위의 배정"
+    label: "군집 단위의 배정"
     children:
     - type: VariablesListBox
       name: z
       isTarget: true
       maxItemCount: 1
   - type: TargetLayoutBox
-    label: "집락(학급·학교)"
+    label: "군집(학급·학교)"
     children:
     - type: VariablesListBox
       name: cluster

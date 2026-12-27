@@ -1,7 +1,7 @@
 ---
 title: 교육연구를 위한 인과추론 (EduCausal)
 name: educausal
-version: 0.4.5
+version: 0.4.6
 jms: '1.0'
 authors:
   - 곽현석
@@ -9,7 +9,7 @@ maintainer: 곽현석
 date: '2026-12-26'
 type: R
 minApp: 2.7.0
-description: "「교육연구를 위한 인과추론 with jamovi」의 실습용 모듈. 잠재적 결과, 인과 그래프(DAG), DAG와 자료의 대조, 통제변수 비교, 무작위·집락 실험, 검정력, 회귀 조정, 성향점수 매칭·가중, 민감도 분석, 이중차분, 합성통제, 도구변수, 회귀단절, 인과 매개분석, 이질적 효과."
+description: "「교육연구를 위한 인과추론 with jamovi」의 실습용 모듈. 잠재적 결과, 인과 그래프(DAG), DAG와 자료의 대조, 통제변수 비교, 무작위·군집 실험, 검정력, 회귀 조정, 성향점수 매칭·가중, 민감도 분석, 이중차분, 합성통제, 도구변수, 회귀단절, 인과 매개분석, 이질적 효과."
 analyses:
   - title: "잠재적 결과"
     name: potential
@@ -51,14 +51,14 @@ analyses:
     menuSubgroup: 실험
     menuTitle: "무작위 실험"
     description: "개인을 무작위로 배정한 실험을 분석한다. 사전 특성의 균형과 탈락을 점검하고, 평균 차이와 공변량을 조정한 효과를 강건 표준오차로 추정한다. 실제로 처치를 받았는지를 넣으면 배정의 효과(ITT)와 배정에 따른 사람의 효과(CACE)를 구한다."
-  - title: "집락 실험"
+  - title: "군집 실험"
     name: crt
     ns: educausal
     category: analyses
     menuGroup: EduCausal
     menuSubgroup: 실험
-    menuTitle: "집락 실험"
-    description: "학급이나 학교를 통째로 배정한 실험을 분석한다. 급내상관과 설계 효과를 구하고, 집락을 무시한 분석, 집락 평균 분석, 집락 강건 표준오차(CR2), 다층모형의 결과를 견준다."
+    menuTitle: "군집 실험"
+    description: "학급이나 학교를 통째로 배정한 실험을 분석한다. 급내상관과 설계 효과를 구하고, 군집을 무시한 분석, 군집 평균 분석, 군집 강건 표준오차(CR2), 다층모형의 결과를 견준다."
   - title: "검정력과 표본 크기"
     name: samplesize
     ns: educausal
@@ -66,7 +66,7 @@ analyses:
     menuGroup: EduCausal
     menuSubgroup: 실험
     menuTitle: "검정력과 표본 크기"
-    description: "개인이나 집락을 무작위로 배정하는 실험에 필요한 표본 크기, 검정력, 검출할 수 있는 가장 작은 효과크기를 구한다. 자료가 필요 없다."
+    description: "개인이나 군집을 무작위로 배정하는 실험에 필요한 표본 크기, 검정력, 검출할 수 있는 가장 작은 효과크기를 구한다. 자료가 필요 없다."
   - title: "회귀 조정·g-계산"
     name: gcomp
     ns: educausal
@@ -106,7 +106,7 @@ analyses:
     menuGroup: EduCausal
     menuSubgroup: 준실험
     menuTitle: "이중차분"
-    description: "정책을 받은 집단과 받지 않은 집단의 변화를 견준다. 2×2 이중차분, 시점·개체 고정효과, 집락 강건 표준오차, 사전 추세 점검과 위약 검정을 보여 준다. 자료는 한 행이 한 사람(또는 학교)·한 시점인 긴 형식이다."
+    description: "정책을 받은 집단과 받지 않은 집단의 변화를 견준다. 2×2 이중차분, 시점·개체 고정효과, 군집 강건 표준오차, 사전 추세 점검과 위약 검정을 보여 준다. 자료는 한 행이 한 사람(또는 학교)·한 시점인 긴 형식이다."
   - title: "시차 도입 이중차분"
     name: didstag
     ns: educausal
@@ -198,7 +198,7 @@ datasets:
       - "7장"
   - name: "8장 학교 40개 실험"
     path: ch08_schools.csv
-    description: "가상 자료. 학교 단위로 배정, 참 효과 +3점. EduCausal > 집락 실험."
+    description: "가상 자료. 학교 단위로 배정, 참 효과 +3점. EduCausal > 군집 실험."
     tags:
       - "8장"
   - name: "9장 소집단 지도 (900명)"

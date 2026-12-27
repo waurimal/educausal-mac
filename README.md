@@ -1,6 +1,6 @@
 # EduCausal
 
-「교육연구를 위한 인과추론 with jamovi」(곽현석)의 분석을 jamovi 메뉴에서 할 수 있게 만든 무료 모듈의 소스이다. 잠재적 결과, 인과 그래프(DAG), 무작위·집락 실험, 회귀 조정, 성향점수 매칭과 가중, 민감도 분석, 이중차분, 합성통제, 도구변수, 회귀단절, 인과 매개분석, 이질적 효과 등 분석 18개와 실습 데이터 20개가 들어 있다.
+「교육연구를 위한 인과추론 with jamovi」(곽현석)의 분석을 jamovi 메뉴에서 할 수 있게 만든 무료 모듈의 소스이다. 잠재적 결과, 인과 그래프(DAG), 무작위·군집 실험, 회귀 조정, 성향점수 매칭과 가중, 민감도 분석, 이중차분, 합성통제, 도구변수, 회귀단절, 인과 매개분석, 이질적 효과 등 분석 18개와 실습 데이터 20개가 들어 있다.
 
 *EduCausal is a free jamovi module with 18 causal inference analyses for educational research, written for a Korean graduate textbook. The interface is in Korean.*
 

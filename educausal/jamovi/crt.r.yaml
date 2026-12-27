@@ -1,6 +1,6 @@
 ---
 name: crt
-title: "집락 실험"
+title: "군집 실험"
 jrs: '1.1'
 items:
     - name: msg
@@ -16,7 +16,7 @@ items:
           title: "집단"
           type: text
         - name: j
-          title: "집락"
+          title: "군집"
           type: integer
         - name: n
           title: "학생"
@@ -28,7 +28,7 @@ items:
           title: "표준편차"
           type: number
     - name: iccT
-      title: "집락의 영향"
+      title: "군집의 영향"
       type: Table
       rows: 0
       columns:
@@ -90,7 +90,7 @@ items:
           type: number
           superTitle: "95% 신뢰구간"
     - name: cplot
-      title: "집락 평균의 분포"
+      title: "군집 평균의 분포"
       type: Image
       visible: (plot)
       width: 480

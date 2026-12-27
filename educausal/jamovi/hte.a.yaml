@@ -2,7 +2,7 @@
 name: hte
 title: "이질적 효과"
 menuGroup: EduCausal
-version: '0.4.5'
+version: '0.4.6'
 jas: '1.2'
 description:
     main: "처치의 효과가 사람에 따라 달라지는지 본다. 조절효과를 여러 검정에 맞게 보정하여 검정하고, 하위집단별 효과를 그리며, 인과 포리스트(grf)로 효과가 큰 사람을 찾아 따로 떼어 둔 자료에서 확인한다."

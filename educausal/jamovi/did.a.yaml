@@ -2,10 +2,10 @@
 name: did
 title: "이중차분"
 menuGroup: EduCausal
-version: '0.4.5'
+version: '0.4.6'
 jas: '1.2'
 description:
-    main: "정책을 받은 집단과 받지 않은 집단의 변화를 견준다. 2×2 이중차분, 시점·개체 고정효과, 집락 강건 표준오차, 사전 추세 점검과 위약 검정을 보여 준다. 자료는 한 행이 한 사람(또는 학교)·한 시점인 긴 형식이다."
+    main: "정책을 받은 집단과 받지 않은 집단의 변화를 견준다. 2×2 이중차분, 시점·개체 고정효과, 군집 강건 표준오차, 사전 추세 점검과 위약 검정을 보여 준다. 자료는 한 행이 한 사람(또는 학교)·한 시점인 긴 형식이다."
 options:
     - name: data
       type: Data
@@ -34,7 +34,7 @@ options:
       permitted: [factor, numeric, id]
       default: null
     - name: cluster
-      title: "집락 (학교 등)"
+      title: "군집 (학교 등)"
       type: Variable
       suggested: [id, nominal, ordinal]
       permitted: [factor, numeric, id]

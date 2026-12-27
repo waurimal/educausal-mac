@@ -2,7 +2,7 @@
 name: synth
 title: "합성통제"
 menuGroup: EduCausal
-version: '0.4.5'
+version: '0.4.6'
 jas: '1.2'
 description:
     main: "정책을 받은 곳이 하나뿐일 때, 받지 않은 여러 곳을 가중 평균해 비교 대상을 만든다. 정책 전의 모든 시점과 공변량의 평균을 맞추며, 위약 검정과 한 곳씩 빼 보기를 함께 보여 준다."

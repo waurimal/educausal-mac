@@ -35,7 +35,7 @@ children:
       name: covs
       isTarget: true
   - type: TargetLayoutBox
-    label: "집락 (학교 등)"
+    label: "군집 (학교 등)"
     children:
     - type: VariablesListBox
       name: cluster

@@ -14,7 +14,7 @@ psmatchClass <- if (requireNamespace('jmvcore', quietly = TRUE)) R6::R6Class("ps
         sup <- range(ps[z == 1]); s0 <- range(ps[z == 0]); R$bal$setNote("c", paste0("공통지지 밖의 인원(매칭 전): ", L[2], " ", sum(z == 1 & (ps < s0[1] | ps > s0[2])), "명, ", L[1], " ", sum(z == 0 & (ps < sup[1] | ps > sup[2])), "명."))
         k <- w > 0; cl <- if (o$replace) seq_len(n)[k] else as.character(mt$subclass)[k]; r0 <- .rob(y, cbind(z)); r1 <- .rob(y[k], cbind(z[k]), cl, w[k], "CR1"); r2 <- .rob(y[k], cbind(z, X)[k, , drop = FALSE], cl, w[k], "CR1")
         add <- function(i, nm, r) R$eff$addRow(i, c(list(name = nm), r[c("est", "se", "lo", "hi", "t", "p")])); add(1, "매칭 전 평균 차이", r0); add(2, "매칭 뒤 평균 차이", r1); add(3, "매칭 뒤 공변량 조정", r2)
-        lost <- sum(z == (if (att) 1 else 0) & w == 0); R$eff$setNote("e", paste0("추정값 = ", L[2], " − ", L[1], ", 추정 대상 = ", if (att) "ATT" else "ATU", ". ", if (o$replace) "비교 대상을 되풀이해 썼으므로 가중 회귀의 강건 표준오차를 썼다." else "짝을 집락으로 본 강건 표준오차이다."))
+        lost <- sum(z == (if (att) 1 else 0) & w == 0); R$eff$setNote("e", paste0("추정값 = ", L[2], " − ", L[1], ", 추정 대상 = ", if (att) "ATT" else "ATU", ". ", if (o$replace) "비교 대상을 되풀이해 썼으므로 가중 회귀의 강건 표준오차를 썼다." else "짝을 군집으로 본 강건 표준오차이다."))
         if (lost) R$eff$setNote("l", paste0("짝을 찾지 못한 ", if (att) L[2] else L[1], " 집단 ", lost, "명이 빠졌으므로, 결과는 짝을 찾은 사람의 효과이다."))
         R$lplot$setState(data.frame(var = A$var, b = A$smd, a = B$smd)); R$dplot$setState(list(ps = ps, z = z, w = w, L = L))
         .apa(self, list(list(tab = R$bal, title = "매칭 전후의 균형"), list(tab = R$eff, title = paste0(o$z, "이(가) ", o$dep, "에 미치는 효과"))),
